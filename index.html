@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="en" data-theme="b">
+<html lang="en" data-theme="c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Antler VPN</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=Red+Hat+Mono:wght@500;700&family=Bungee&family=Chivo:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/vt323-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#2140A8">
 <style>
 /* ---------- Theme tokens: 1 = Field Guide (b), 2 = Dorm Disk (c) ---------- */
-[data-theme=b]{--bg:#F1F4F3;--surf:#FFFFFF;--ink:#15202B;--mute:#4A5862;--line:#15202B;--soft:#D3DCE0;
-  --acc:#2F5BD3;--acc-2:#1D6FB8;--on-acc:#FFFFFF;--hi:#FFC93C;--good:#1E7A52;--bad:#BF3A22;--shadow:#15202B;
-  --hero-ink:#15202B;--hero-mute:#3E4C57;--map-bg:#F6F8FA;--map-line:#B8C4CC;--map-on:#2F5BD3;--map-node:#15202B;--map-text:#15202B;
-  --f-disp:"Familjen Grotesk";--f-body:"Atkinson Hyperlegible";--f-mono:"Red Hat Mono",monospace;--disp-w:700;--r:8px;--bw:2px;--mono-scale:1}
+@font-face{font-family:"Bungee";font-weight:400;font-display:swap;src:url(fonts/bungee-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(fonts/vt323-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Chivo";font-weight:400;font-display:swap;src:url(fonts/chivo-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Chivo";font-weight:700;font-display:swap;src:url(fonts/chivo-latin-700-normal.woff2) format("woff2")}
 [data-theme=c]{--bg:#C3CCD9;--surf:#EEF1F5;--ink:#1A1C22;--mute:#3E4452;--line:#1A1C22;--soft:#A9B5C6;
   --acc:#2140A8;--acc-2:#2D5BD0;--on-acc:#FFFFFF;--hi:#FF8A1F;--good:#007A82;--bad:#B23A12;--shadow:#1A1C22;
   --hero-ink:#FFFFFF;--hero-mute:#E3ECFA;--map-bg:#0E2B2D;--map-line:#2C5A5D;--map-on:#5FF2E8;--map-node:#EEF1F5;--map-text:#BFF7F2;
@@ -97,8 +98,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 [data-theme=c] .hero h1{font-size:clamp(34px,min(5.6vw,8vh),68px)}
 /* ---------- Live demo card ---------- */
 .demo{background:var(--surf);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:8px 8px 0 var(--shadow);max-width:500px;width:100%;justify-self:end}
-.demo .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:var(--bw) solid var(--line);cursor:grab;user-select:none;touch-action:none}
-.demo .bar:active{cursor:grabbing}
+.demo{position:relative}
+.demo .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:var(--bw) solid var(--line);user-select:none}
+.mascot{position:absolute;width:150px;height:auto;bottom:24px;left:-128px;rotate:-6deg;z-index:2;pointer-events:none;filter:drop-shadow(3px 3px 0 rgba(26,28,34,.35));transition:rotate .4s cubic-bezier(.3,1.55,.5,1)}
+.demo[data-state=on] .mascot{rotate:4deg}
+.floppy{width:58px;height:auto;vertical-align:middle;margin-right:12px;rotate:-8deg}
 .grip{display:flex;gap:3px}.grip i{width:5px;height:5px;background:var(--soft);border-radius:1px}
 [data-theme=c] .demo .bar{background:linear-gradient(90deg,#2140A8,#3B6FE0);color:#fff}
 [data-theme=c] .demo .bar .label{color:#fff}
@@ -107,7 +111,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .map{background-color:var(--map-bg);border-radius:calc(var(--r) - 2px);border:1px solid var(--soft);overflow:hidden;
   background-image:radial-gradient(var(--map-line) 1px,transparent 1.4px);background-size:16px 16px}
 [data-theme=c] .map{border:2px solid var(--line);box-shadow:inset 3px 3px 0 #061617;background-image:linear-gradient(var(--map-line) 1px,transparent 1px),linear-gradient(90deg,var(--map-line) 1px,transparent 1px);background-size:20px 20px}
-.map svg{display:block;width:100%;height:min(240px,24vh)}
+.map svg{display:block;width:100%;height:min(240px,22vh)}
 .rt{fill:none;stroke:var(--map-line);stroke-width:2.5;stroke-dasharray:5 6;transition:stroke .3s}
 .rt.on{stroke:var(--map-on);stroke-width:3.5;stroke-dasharray:10 8;animation:flow .8s linear infinite}
 .demo:not([data-state=on]) .rt.on{animation:none;stroke-dasharray:5 6}
@@ -244,7 +248,7 @@ footer{border-top:var(--bw) solid var(--line);padding:26px 0;font-size:13px;colo
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:900px){
-  .hero-in{grid-template-columns:1fr;padding:44px 20px 56px;gap:36px;min-height:0}.map svg{height:auto}.demo{justify-self:stretch;max-width:none}
+  .hero-in{grid-template-columns:1fr;padding:44px 20px 56px;gap:56px;min-height:0}.mascot{width:92px;left:auto;right:-6px;bottom:auto;top:-62px}.map svg{height:auto}.demo{justify-self:stretch;max-width:none}
   .dl{grid-template-columns:1fr 1fr}.widgets{grid-template-columns:1fr}.span4,.span2,.span3{grid-column:auto}.hint{display:none}
   [data-theme=c] .sun{width:220px;height:220px;bottom:6%}
 }
@@ -259,20 +263,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <header id="top"><div class="wrap">
   <a class="brand disp" href="#top"><svg width="30" height="30"><use href="#antler"/></svg>Antler</a>
-  <div class="row">
-    <span class="hint">Press 1 or 2</span>
-    <div class="tt" role="group" aria-label="Theme">
-      <span class="thumb"></span>
-      <button data-t="b"><kbd>1</kbd><span class="nm">Field Guide</span></button>
-      <button data-t="c"><kbd>2</kbd><span class="nm">Dorm Disk</span></button>
-    </div>
-  </div>
+  <a class="ghost" href="#download" style="color:var(--ink)">Download</a>
 </div></header>
 
 <main>
 <section class="hero" id="hero">
   <div class="hero-bg" aria-hidden="true">
-    <div class="mesh"></div><svg id="topo" preserveAspectRatio="none" viewBox="0 0 1200 520"></svg><div class="spot"></div>
     <div class="sky"></div><div class="sun"></div><div class="floor"></div>
   </div>
   <div class="wrap hero-in">
@@ -288,16 +284,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
     </div>
 
-    <div class="demo" id="demo" data-state="on" aria-label="Interactive demo">
-      <div class="bar"><span class="label">Live demo · drag me</span><span class="grip"><i></i><i></i><i></i></span></div>
+    <div class="demo" id="demo" data-state="off" aria-label="Interactive demo">
+      <img class="mascot" src="art/antler-mascot.webp" width="330" height="420" alt="" decoding="async">
+      <div class="bar"><span class="label">ANTLER.EXE · live demo</span><span class="grip"><i></i><i></i><i></i></span></div>
       <div class="body">
         <div class="map"><svg id="map" viewBox="0 0 400 240" role="img" aria-label="Route from your device through Antler to a server"></svg></div>
         <div class="cities" id="cities"></div>
         <div class="statusrow">
-          <div><div class="label">Status</div><div class="status disp" id="status" aria-live="polite">Protected</div></div>
+          <div><div class="label">Status</div><div class="status disp" id="status" aria-live="polite">Not protected</div></div>
           <div class="timer mono" id="timer">00:00:00</div>
         </div>
-        <button id="connect" class="press">Disconnect</button>
+        <button id="connect" class="press">Connect</button>
         <div class="wifi">
           <div class="top"><span class="label">What the café Wi-Fi sees</span><span class="tag" id="tag">Readable</span></div>
           <div id="wifi" class="mono">GET canvas.campus.edu/courses/week9.pdf</div>
@@ -308,7 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <section class="wrap downloads" id="download">
-  <div class="sechead"><h2 class="disp">Get Antler</h2><span class="label">v0.1 · placeholder builds</span></div>
+  <div class="sechead"><h2 class="disp"><img class="floppy" src="art/antler-floppy.webp" width="218" height="220" alt="" loading="lazy" decoding="async">Get Antler</h2><span class="label">v0.1 · placeholder builds</span></div>
   <div class="dl">
     <a class="tile t-win" href="#" data-os="win"><span class="strip"><svg viewBox="0 0 28 28"><rect x="3" y="5" width="22" height="14" rx="1"/><path d="M9 23h10"/></svg></span><span class="rec">For you</span><b>Windows</b><small>10 / 11 · 64-bit</small><span class="get">Download .exe →</span></a>
     <a class="tile t-mac" href="#" data-os="mac"><span class="strip"><svg viewBox="0 0 28 28"><rect x="5" y="4" width="18" height="13" rx="1"/><path d="M2 21h24"/></svg></span><span class="rec">For you</span><b>macOS</b><small>13+ · Apple silicon</small><span class="get">Download .dmg →</span></a>
@@ -346,14 +343,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
       <div class="w span3"><div class="tb"><span>POLICY.TXT</span><span>_ □ ×</span></div><div class="in">
         <h3>A log policy you can read</h3>
-        <p>Flip the switch to compare with a VPN whose policy is vague.</p>
+        <p>Switch Antler off to compare with a VPN whose policy is vague.</p>
         <table class="cmp" id="cmp">
           <tr><td>Sites you visit</td><td data-a="Never" data-b="Unclear"></td></tr>
           <tr><td>Your real IP</td><td data-a="Never" data-b="Unclear"></td></tr>
           <tr><td>Device fingerprint</td><td data-a="Never" data-b="Unclear"></td></tr>
           <tr><td>Billing email</td><td data-a="Kept" data-b="Kept"></td></tr>
         </table>
-        <label class="toggle"><input type="checkbox" id="vs"><span class="sw"></span><span id="vslabel">Showing: Antler</span></label>
+        <label class="toggle"><input type="checkbox" id="vs" checked><span class="sw"></span><span id="vslabel">Antler on</span></label>
       </div></div>
 
       <div class="w span3"><div class="tb"><span>FRIENDS.TXT</span><span>_ □ ×</span></div><div class="in">
@@ -371,7 +368,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>Antler · preview build · not a live service</span><span class="mono">1 Field Guide · 2 Dorm Disk</span></div></footer>
+<footer><div class="wrap"><span>Antler · preview build · not a live service</span><span class="mono">Antler 1.0 · made for campus</span></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -381,33 +378,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
   var NS="http://www.w3.org/2000/svg", demo=$("#demo");
 
-  /* ---- theme ---- */
-  var keyMap={"1":"b","2":"c"};
-  function apply(t){
-    root.dataset.theme=t; try{localStorage.setItem("antler-theme2",t)}catch(e){}
-    $$(".tt button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===t))});
-    history.replaceState(null,"",location.pathname+location.search+"#"+(t==="b"?1:2));
-    demo.style.translate="";
-  }
-  function setTheme(t,btn){
-    if(root.dataset.theme===t)return;
-    var r=(btn||$('.tt button[data-t="'+t+'"]')).getBoundingClientRect();
-    root.style.setProperty("--vx",(r.left+r.width/2)+"px"); root.style.setProperty("--vy",(r.top+r.height/2)+"px");
-    if(document.startViewTransition&&!reduce)document.startViewTransition(function(){apply(t)}); else apply(t);
-  }
-  var saved=null; try{saved=localStorage.getItem("antler-theme2")}catch(e){}
-  apply(keyMap[location.hash.slice(1)]||(saved==="c"?"c":"b"));
-  document.addEventListener("keydown",function(e){
-    if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-    if(keyMap[e.key])setTheme(keyMap[e.key]);
-  });
-  $$(".tt button").forEach(function(b){b.addEventListener("click",function(){setTheme(b.dataset.t,b)})});
   addEventListener("scroll",function(){$("header").classList.toggle("scrolled",scrollY>8)},{passive:true});
 
   /* ---- hero background ---- */
-  var topo=$("#topo");
-  for(var i=0;i<12;i++){var pts=[];for(var x=-40;x<=1260;x+=30){var y=30+i*42+Math.sin(x/170+i*.7)*24+Math.sin(x/61+i*1.3)*7;pts.push(x+","+y.toFixed(1))}
-    var pl=document.createElementNS(NS,"polyline");pl.setAttribute("points",pts.join(" "));topo.appendChild(pl)}
   var hero=$("#hero");
   if(fine&&!reduce)hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();
     hero.style.setProperty("--mx",(e.clientX-r.left)+"px");hero.style.setProperty("--my",(e.clientY-r.top)+"px");
@@ -431,7 +404,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   function packets(){var g=$("#pk");g.innerHTML="";if(state!=="on"||reduce)return;var d=pathFor(cities[city]),now=svg.getCurrentTime();
     for(var i=0;i<3;i++){var c=document.createElementNS(NS,"circle");c.setAttribute("r","4.5");c.setAttribute("class","pk");
-      var a=document.createElementNS(NS,"animateMotion");a.setAttribute("dur","1.8s");a.setAttribute("repeatCount","indefinite");a.setAttribute("path",d);a.setAttribute("begin",(now+i*.6).toFixed(2)+"s");
+      var a=document.createElementNS(NS,"animateMotion");a.setAttribute("dur","1.8s");a.setAttribute("repeatCount","indefinite");a.setAttribute("path",d);a.setAttribute("begin",(now-i*.6-.01).toFixed(2)+"s");c.setAttribute("cx","-20");c.setAttribute("cy","-20");
       c.appendChild(a);g.appendChild(c)}}
   function fmt(s){function p(n){return(n<10?"0":"")+n}return p(Math.floor(s/3600))+":"+p(Math.floor(s/60)%60)+":"+p(s%60)}
   function tick(){$("#timer").textContent=fmt(Math.floor((Date.now()-t0)/1000));
@@ -460,13 +433,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   setInterval(function(){if(state==="on"&&!reduce)showWifi()},110);
   setInterval(function(){ri=(ri+1)%reqs.length;showWifi()},2600);
 
-  /* ---- drag the demo window ---- */
-  if(fine){var bar=$(".demo .bar"),sx,sy,ox=0,oy=0,drag=false;
-    bar.addEventListener("pointerdown",function(e){drag=true;bar.setPointerCapture(e.pointerId);var m=(demo.style.translate||"0px 0px").split(" ");ox=parseFloat(m[0])||0;oy=parseFloat(m[1])||0;sx=e.clientX;sy=e.clientY});
-    bar.addEventListener("pointermove",function(e){if(drag)demo.style.translate=(ox+e.clientX-sx)+"px "+(oy+e.clientY-sy)+"px"});
-    bar.addEventListener("pointerup",function(){drag=false});
-    bar.addEventListener("dblclick",function(){demo.style.translate=""});}
-
   /* ---- juice ---- */
   function burst(el){if(reduce)return;var r=el.getBoundingClientRect(),cols=["var(--hi)","var(--acc)","var(--good)"];
     for(var i=0;i<14;i++){var s=document.createElement("i"),a=Math.PI*2*i/14+Math.random()*.4,d=60+Math.random()*50;s.className="spark";
@@ -494,8 +460,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       setTimeout(function(){r.dataset.s="safe";r.lastElementChild.textContent=i===3?"armed":"none found";i++;next()},step)})();});
 
   /* ---- log compare ---- */
-  function cmp(){var b=$("#vs").checked;$$("#cmp td[data-a]").forEach(function(td){var v=b?td.dataset.b:td.dataset.a;td.textContent=v;td.className=v==="Never"?"g":v==="Unclear"?"bd":""});
-    $("#vslabel").textContent=b?"Showing: a vague-policy VPN":"Showing: Antler"}
+  function cmp(){var b=!$("#vs").checked;$$("#cmp td[data-a]").forEach(function(td){var v=b?td.dataset.b:td.dataset.a;td.textContent=v;td.className=v==="Never"?"g":v==="Unclear"?"bd":""});
+    $("#vslabel").textContent=b?"Antler off: a vague-policy VPN":"Antler on"}
   $("#vs").addEventListener("change",cmp);cmp();
 
   /* ---- referral ---- */
@@ -506,7 +472,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     var f=document.createElement("span");f.className="float";f.textContent="+7 days";f.style.left=d.offsetLeft+"px";f.style.top="-6px";d.parentNode.appendChild(f);setTimeout(function(){f.remove()},950);
     if(days>=95)burst(d)});
 
-  state="on";t0=Date.now();timer=setInterval(tick,1000);tick();render();
+  render();
 })();
 </script>
 </body>

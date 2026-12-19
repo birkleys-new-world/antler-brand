@@ -1,0 +1,20 @@
+[
+ {
+  "name": "antler-mascot",
+  "prompt": "Y2K late-1990s computer lab sticker art, bold clean black outlines, flat cel shading with one glossy highlight, translucent teal plastic and silver chrome accents, palette disk blue #2140A8, bondi teal #00A3AD, tangerine #FF8A1F, ink #1A1C22, silver #C3CCD9, white die-cut sticker border, centered, on a perfectly flat solid pure green #00FF00 background, no text, no letters, no logos, no watermark. Subject: a friendly cool young deer with large branching antlers wearing chunky retro headphones and tinted sunglasses, head and shoulders, three-quarter view, confident smile.",
+  "count": 1,
+  "width": 1024,
+  "height": 1024,
+  "quality": "low",
+  "folder": "Antler"
+ },
+ {
+  "name": "antler-floppy",
+  "prompt": "Y2K late-1990s computer lab sticker art, bold clean black outlines, flat cel shading with one glossy highlight, translucent teal plastic and silver chrome accents, palette disk blue #2140A8, bondi teal #00A3AD, tangerine #FF8A1F, ink #1A1C22, silver #C3CCD9, white die-cut sticker border, centered, on a perfectly flat solid pure green #00FF00 background, no text, no letters, no logos, no watermark. Subject: a translucent bondi-teal 3.5 inch floppy disk tilted slightly, blank label area, with a small branching antler shape embossed on the metal shutter, little sparkle stars around it.",
+  "count": 1,
+  "width": 1024,
+  "height": 1024,
+  "quality": "low",
+  "folder": "Antler"
+ }
+]
