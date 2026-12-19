@@ -491,12 +491,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .gfeat.in .gart.reveal,.gfeat.in .reveal:not(.gart){opacity:1;translate:0 0}
 @media (max-width:900px){.gnav{height:84px}.ghero h1{margin-top:32px}.ghero{padding-bottom:100px}.gfeat .gart.reveal,.gfeat.rev .gart.reveal{translate:-50px 0}.gfeat .reveal:not(.gart),.gfeat.rev .reveal:not(.gart){translate:50px 0}}
 @media (prefers-reduced-motion:reduce){.gfeat .reveal{opacity:1!important;translate:0 0!important}.gfeat::before,.gfoot2::before{animation:none}}
+/* v8: split hero, waves behind art, slower reveals */
+.ghgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;text-align:left}
+.ghero h1{margin-top:0;line-height:1.14;padding-bottom:.14em;overflow:visible}
+.ghero .sub{margin-top:10px}
+.ghtext .gstrip{justify-content:flex-start;margin:44px 0 0}.ghtext .gstrip div:first-child{padding-left:0}
+.ghtext .gbadges{display:grid;grid-template-columns:repeat(2,max-content);justify-content:start}
+.ghart{position:relative;isolation:isolate;padding:20px 0 10px}
+.ghart::before{content:"";position:absolute;z-index:-1;inset:16% -6% 0 -6%;border-radius:46% 54% 42% 58%/58% 46% 54% 42%;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23C9EEDC%27%20d%3D%27M0%2070%20C240%2046%20480%2046%20720%2070%20S1200%2094%201440%2070%20V100%20H0Z%27/%3E%3C/svg%3E") 0 100%/200% 42% repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23A9E2C6%27%20d%3D%27M0%2056%20C240%2024%20480%2024%20720%2056%20S1200%2088%201440%2056%20V100%20H0Z%27/%3E%3C/svg%3E") 0 100%/200% 42% repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%237FD3AE%27%20d%3D%27M0%2040%20C240%200%20480%200%20720%2040%20S1200%2080%201440%2040%20V100%20H0Z%27/%3E%3C/svg%3E") 0 100%/200% 42% repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23D4E0FF%27%20d%3D%27M0%2070%20C240%2046%20480%2046%20720%2070%20S1200%2094%201440%2070%20V100%20H0Z%27/%3E%3C/svg%3E") 0 52%/200% 40% repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23BCCEFF%27%20d%3D%27M0%2056%20C240%2024%20480%2024%20720%2056%20S1200%2088%201440%2056%20V100%20H0Z%27/%3E%3C/svg%3E") 0 52%/200% 40% repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%239FB8FF%27%20d%3D%27M0%2040%20C240%200%20480%200%20720%2040%20S1200%2080%201440%2040%20V100%20H0Z%27/%3E%3C/svg%3E") 0 52%/200% 40% repeat-x,linear-gradient(#EEF3FF,#DCE6FF);
+  animation:ghwave 26s linear infinite}
+@keyframes ghwave{to{background-position:200% 100%,-200% 100%,400% 100%,-200% 52%,200% 52%,-400% 52%,0 0}}
+.ghart img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;animation:gfloat 7s ease-in-out infinite}
+.gfeat .reveal{transition:opacity 1.1s cubic-bezier(.22,.61,.36,1) .25s,translate 1.4s cubic-bezier(.16,1,.3,1) .25s}
+.gfeat .reveal:not(.gart){transition-delay:.5s}
+@media (max-width:900px){.ghgrid{grid-template-columns:1fr;gap:24px}.ghart{max-width:420px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.ghart::before{animation:none}}
 </style>
 <div class="v-guide">
 <section class="ghero"><div class="gw">
   <div class="gnav"><a class="logo" href="#2"><span><svg viewBox="0 0 64 64"><use href="#antler-line"/></svg></span>Antler</a>
     <nav><a href="#2">Home</a><a href="#g-f1">Features</a><a href="#g-f4">Pricing</a><a href="#g-f6">Help</a></nav>
     <a class="gpill" href="#g-dl">Download</a></div>
+<div class="ghgrid"><div class="ghtext">
   <h1>The VPN that just connects</h1>
   <p class="sub">Made for campus Wi-Fi. One tap, three seconds, nothing logged.</p>
   <div class="gstrip">
@@ -510,6 +527,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <a class="gbadge alt" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8"/></svg><span><small>Download for</small><b>Windows</b></span></a>
     <a class="gbadge alt" href="#"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1"/><path d="M2 19h20"/></svg><span><small>Download for</small><b>macOS</b></span></a>
   </div>
+</div><div class="ghart"><img src="art/hero-shield.webp" width="625" height="612" alt="Student leaning on a shield rising out of a laptop" decoding="async" fetchpriority="high"></div></div>
   <div class="gdev" aria-hidden="true">
     <div class="glap"><div class="scr"><div class="gbrow"><i></i><i></i><i></i><span></span></div>
       <div class="gpage"><i style="width:40%;height:22px"></i><i style="width:85%"></i><i style="width:78%"></i><i style="width:62%"></i><i style="width:80%;height:90px;border-radius:10px"></i><i style="width:70%"></i></div></div>
@@ -573,7 +591,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   apply(map[location.hash.slice(1)]||(saved==="g"?"g":"c"));
   document.addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(map[e.key])set(map[e.key])});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.2});
-  G.querySelectorAll(".gfeat").forEach(function(s){io.observe(s)});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io2.unobserve(e.target)}})},{threshold:.3,rootMargin:"0px 0px -18% 0px"});
+  G.querySelectorAll(".gfeat").forEach(function(s){io2.observe(s)});
   var ring=document.getElementById("gring"),t0=Date.now();setTimeout(function(){ring.style.setProperty("--a","360deg")},300);
   setInterval(function(){if(root.dataset.theme!=="g")return;var s=Math.floor((Date.now()-t0)/1000);function p(n){return(n<10?"0":"")+n}
     document.getElementById("gtime").textContent="Tokyo · "+p(s/3600|0)+":"+p((s/60|0)%60)+":"+p(s%60)},1000);
