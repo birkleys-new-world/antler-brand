@@ -208,7 +208,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
 .seg button{border:var(--bw) solid var(--line);background:var(--surf);border-radius:calc(var(--r) - 2px);padding:7px 12px;font-weight:700;font-size:14px}
 .seg button.on{background:var(--acc);color:var(--on-acc)}
-.cal{position:relative;display:grid;grid-template-columns:repeat(12,1fr);border:var(--bw) solid var(--line);border-radius:calc(var(--r) - 2px);overflow:hidden;background:var(--bg)}
+.cal{position:relative;display:grid;grid-template-columns:repeat(13,1fr);border:var(--bw) solid var(--line);border-radius:calc(var(--r) - 2px);overflow:hidden;background:var(--bg)}
 .cal span{position:relative;z-index:1;text-align:center;font:700 12px var(--f-mono);padding:12px 0;border-right:1px solid var(--soft)}
 [data-theme=c] .cal span{font:400 17px "VT323";padding:9px 0}
 .cal span:last-child{border-right:0}
@@ -283,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="label">VPN for students</div>
       <h1 class="disp" style="margin-top:14px">Every network,<br>your way through.</h1>
       <p class="lede">Antler connects first time on campus Wi-Fi, stays connected through the night, and keeps no record of where you go.</p>
-      <div class="cta"><a class="primary press" href="#download">Download free for 72 h</a><a class="ghost" href="#demo">Try the demo</a></div>
+      <div class="cta"><a class="primary press" href="#download">Try free for a day</a><a class="ghost" href="#demo">Try the demo</a></div>
       <div class="facts">
         <div><b>3 s</b><span>to connect</span></div>
         <div><b>0</b><span>browsing logs</span></div>
@@ -328,13 +328,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h2 class="disp">Built for how you actually use a VPN.</h2>
     <div class="widgets">
       <div class="w span4"><div class="tb"><span>PASS.EXE</span><span>_ □ ×</span></div><div class="in">
-        <h3>Pay by semester, not by subscription trap</h3>
-        <p>Pick a pass and see what it covers on the academic calendar. Nothing renews over the summer.</p>
+        <h3>Pay for the time you need, no subscription trap</h3>
+        <p>Pick a pass and see how much of a quarter (13 weeks) it covers. Nothing auto-renews.</p>
         <div class="seg" id="plans">
-          <button data-p="trial">Trial</button><button data-p="exam">Exam weeks</button><button data-p="sem" class="on">Semester</button><button data-p="year">Year</button>
+          <button data-p="day">Day trial</button><button data-p="week">Week</button><button data-p="month" class="on">Month</button><button data-p="quarter">Quarter</button>
         </div>
-        <div class="cal"><div class="cov" id="cov"></div><span>S</span><span>O</span><span>N</span><span>D</span><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span></div>
-        <div class="price"><b id="price">$15</b><span id="pnote">Sep → Jan, then it just stops</span></div>
+        <div class="cal"><div class="cov" id="cov"></div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span></div>
+        <div class="price"><b id="price">$14.99</b><span id="pnote">30 days, then it just stops</span></div>
       </div></div>
 
       <div class="w span2"><div class="tb"><span>LEAKTEST</span><span>_ □ ×</span></div><div class="in">
@@ -479,14 +479,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .gic svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none}
 .gic.ok{background:var(--good)}.gic.no{background:var(--mute)}
 /* pricing */
-.gyear,.gplans{display:grid;grid-template-columns:repeat(12,1fr)}
-.gyear{margin-top:40px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--surf)}
-.gyear span{text-align:center;padding:10px 0;font:500 13px "Red Hat Mono",monospace;border-left:1px solid var(--soft)}
-.gyear span:first-child{border-left:0}
-.gplans{gap:8px 0;margin-top:10px}
-.gplan{border-radius:8px;padding:12px 14px;border:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:var(--surf);font-weight:700}
-.gplan b{font:500 24px "Red Hat Mono",monospace;white-space:nowrap}
-.gplan.top{background:var(--acc);color:#fff}
+.gplans{display:grid;gap:12px;margin-top:40px}
+.gplan{display:grid;grid-template-columns:220px 1fr 110px;align-items:center;gap:20px;border:2px solid var(--ink);border-radius:10px;padding:16px 20px;background:var(--surf)}
+.gplan .nm{font:700 20px "Familjen Grotesk",sans-serif}
+.gplan small{display:block;font:500 13px "Red Hat Mono",monospace;color:var(--mute);margin-top:2px}
+.gtr{height:14px;border-radius:3px;background:var(--soft);overflow:hidden}
+.gtr i{display:block;height:100%;min-width:6px;background:var(--acc)}
+.gplan b{font:500 26px "Red Hat Mono",monospace;text-align:right;white-space:nowrap}
+.gplan.top{background:var(--acc);color:#fff;box-shadow:5px 5px 0 var(--ink)}
+.gplan.top small{color:#DCE6FF}.gplan.top .gtr{background:rgba(255,255,255,.3)}.gplan.top .gtr i{background:var(--hi)}
 /* downloads + end */
 .gdl{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
 .gdl a{background:var(--surf);border:1.5px solid var(--soft);border-radius:10px;padding:20px;color:var(--ink);text-decoration:none;transition:border-color .15s,background-color .15s}
@@ -503,8 +504,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .gorbit{max-width:320px}.gjour .stick{position:static}
   .gstats .gw{grid-template-columns:1fr 1fr}.gstat:nth-child(3){border-left:0}.gstat:nth-child(n+3){border-top:2px solid var(--ink)}
   .gpane.good{border-left:0;border-top:2px solid var(--ink)}
-  .gdl{grid-template-columns:1fr 1fr}.gyear span{font-size:10px}
-  .gplans{grid-template-columns:1fr}.gplan{grid-column:auto!important;grid-row:auto!important}
+  .gdl{grid-template-columns:1fr 1fr}
+  .gplan{grid-template-columns:1fr auto;gap:10px 14px}.gtr{grid-column:1/-1;grid-row:2}
   .gmap{aspect-ratio:1.3}
 }
 @media (prefers-reduced-motion:reduce){.v-guide *{animation:none!important}}
@@ -516,8 +517,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div>
       <div class="gk">VPN for students</div>
       <h1 class="gh">The VPN that<br><em>just connects.</em></h1>
-      <p class="glede">Built for campus Wi-Fi. One tap, three seconds, nothing logged. Pay by the semester.</p>
-      <a class="gbtn" href="#g-dl">Try free for 72 hours</a>
+      <p class="glede">Built for campus Wi-Fi. One tap, three seconds, nothing logged. Pay by the day, week, month or quarter.</p>
+      <a class="gbtn" href="#g-dl">Try free for 24 hours</a>
     </div>
     <div class="gorbit" aria-hidden="true">
       <div class="ring r1"></div><div class="ring r2"></div><div class="dot"></div><div class="dot d2"></div>
@@ -530,7 +531,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 <section class="gstats"><div class="gw">
   <div class="gstat"><b data-count="3">3</b><sup>s</sup><span>to connect</span></div>
-  <div class="gstat"><b data-count="72">72</b><sup>h</sup><span>free trial</span></div>
+  <div class="gstat"><b data-count="24">24</b><sup>h</sup><span>free trial</span></div>
   <div class="gstat"><b data-count="0">0</b><span>browsing logs kept</span></div>
   <div class="gstat"><b data-count="5">5</b><span>devices per pass</span></div>
 </div></section>
@@ -600,15 +601,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="gsec" style="background:var(--surf)"><div class="gw">
-  <div class="gk">06 · Pricing</div><h2 class="gh">Priced around the school year.</h2>
-  <p class="glede">Passes end when they end. Nothing renews over the summer.</p>
-  <div class="gyear"><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
-  <div class="gplans">
-    <div class="gplan" style="grid-column:1/span 3;grid-row:1">Trial · 72 h <b>Free</b></div>
-    <div class="gplan" style="grid-column:4/span 3;grid-row:2">Exam weeks <b>$3</b></div>
-    <div class="gplan top" style="grid-column:1/span 5;grid-row:3">Semester <b>$15</b></div>
-    <div class="gplan" style="grid-column:1/span 12;grid-row:4">Full year, summer included <b>$25</b></div>
-  </div>
+  <div class="gk">06 · Pricing</div><h2 class="gh">Pay for exactly as long as you need.</h2>
+  <p class="glede">Bars show how much of a 90-day quarter each pass covers. Passes end when they end. Nothing auto-renews.</p>
+  <div class="gplans"><div class="gplan"><span class="nm">Day trial<small>24 hours</small></span><span class="gtr"><i style="width:1.1%"></i></span><b>Free</b></div><div class="gplan"><span class="nm">Week<small>7 days</small></span><span class="gtr"><i style="width:7.7%"></i></span><b>$4.99</b></div><div class="gplan top"><span class="nm">Month<small>30 days · most popular</small></span><span class="gtr"><i style="width:33%"></i></span><b>$14.99</b></div><div class="gplan"><span class="nm">Quarter<small>90 days · $11.66/mo</small></span><span class="gtr"><i style="width:100%"></i></span><b>$34.99</b></div></div>
 </div></section>
 
 <section class="gsec" id="g-dl"><div class="gw">
@@ -729,10 +724,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   $$(".tile").forEach(function(t){t.addEventListener("click",function(e){e.preventDefault();toast(t.querySelector("b").textContent+" build is a placeholder for now")})});
 
   /* ---- pass picker ---- */
-  var plans={trial:{l:0,w:1.2,p:"Free",n:"72 hours, no card needed"},exam:{l:25,w:8.4,p:"$3",n:"Two weeks around finals"},sem:{l:0,w:41.7,p:"$15",n:"Sep → Jan, then it just stops"},year:{l:0,w:100,p:"$25",n:"All year, summer included"}};
+  var plans={day:{l:0,w:1.1,p:"Free",n:"24 hours, no card needed"},week:{l:0,w:7.7,p:"$4.99",n:"7 days, good for exam week"},month:{l:0,w:33,p:"$14.99",n:"30 days, then it just stops"},quarter:{l:0,w:100,p:"$34.99",n:"90 days, about $11.66 a month"}};
   function plan(k){var p=plans[k];$("#cov").style.left=p.l+"%";$("#cov").style.width=p.w+"%";$("#price").textContent=p.p;$("#pnote").textContent=p.n;pop($("#price"));
     $$("#plans button").forEach(function(b){b.classList.toggle("on",b.dataset.p===k)})}
-  $$("#plans button").forEach(function(b){b.addEventListener("click",function(){plan(b.dataset.p)})});plan("sem");
+  $$("#plans button").forEach(function(b){b.addEventListener("click",function(){plan(b.dataset.p)})});plan("month");
 
   /* ---- leak test ---- */
   $("#runleak").addEventListener("click",function(){var btn=this,rows=$$("#checks li"),i=0,step=reduce?0:450;btn.disabled=true;$("#stamp").classList.remove("show");
