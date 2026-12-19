@@ -54,16 +54,16 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 /* ---------- Hero ---------- */
 .hero{position:relative;overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:72px 24px 88px}
-.hero h1{font-size:clamp(46px,6.6vw,86px);color:var(--hero-ink)}
-.hero .lede{font-size:20px;color:var(--hero-mute);margin:22px 0 30px;max-width:40ch}
+.hero-in{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:clamp(24px,5vh,72px) 24px clamp(28px,6vh,88px);min-height:calc(100vh - 66px)}
+.hero h1{font-size:clamp(40px,min(6.6vw,9.5vh),86px);color:var(--hero-ink)}
+.hero .lede{font-size:clamp(17px,2.4vh,20px);color:var(--hero-mute);margin:clamp(12px,2.4vh,22px) 0 clamp(16px,3.2vh,30px);max-width:40ch}
 .hero-in>div:first-child .label{color:var(--hero-mute)}
 .cta{display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap}
 .primary{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;padding:15px 22px;border-radius:var(--r);border:var(--bw) solid var(--line);box-shadow:4px 4px 0 var(--shadow);font-size:17px;
   background:linear-gradient(135deg,var(--acc),var(--acc-2));color:var(--on-acc)}
 .primary:hover{translate:-1px -1px;box-shadow:6px 6px 0 var(--shadow)}
 .ghost{color:var(--hero-ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--hi);padding-bottom:2px}
-.facts{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap}
+.facts{display:flex;gap:30px;margin-top:clamp(18px,3.6vh,36px);flex-wrap:wrap}
 .facts b{display:block;font:700 32px/1 var(--f-mono);color:var(--hero-ink)}
 [data-theme=c] .facts b{font-size:44px;font-weight:400}
 .facts span{font-size:14px;color:var(--hero-mute)}
@@ -94,6 +94,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 [data-theme=c] .primary{background:linear-gradient(180deg,#FFB347,#FF8A1F);color:var(--ink);box-shadow:inset -3px -3px 0 rgba(0,0,0,.2),inset 3px 3px 0 rgba(255,255,255,.55),4px 4px 0 var(--shadow)}
 [data-theme=c] .ghost{color:#fff}
 
+[data-theme=c] .hero h1{font-size:clamp(34px,min(5.6vw,8vh),68px)}
 /* ---------- Live demo card ---------- */
 .demo{background:var(--surf);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:8px 8px 0 var(--shadow);max-width:500px;width:100%;justify-self:end}
 .demo .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:var(--bw) solid var(--line);cursor:grab;user-select:none;touch-action:none}
@@ -102,11 +103,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 [data-theme=c] .demo .bar{background:linear-gradient(90deg,#2140A8,#3B6FE0);color:#fff}
 [data-theme=c] .demo .bar .label{color:#fff}
 [data-theme=c] .grip i{width:14px;height:14px;background:var(--surf);border:2px solid var(--ink);border-radius:0}
-.demo .body{padding:16px;display:grid;gap:14px}
+.demo .body{padding:clamp(10px,1.6vh,16px) 16px;display:grid;gap:clamp(8px,1.4vh,14px)}
 .map{background-color:var(--map-bg);border-radius:calc(var(--r) - 2px);border:1px solid var(--soft);overflow:hidden;
   background-image:radial-gradient(var(--map-line) 1px,transparent 1.4px);background-size:16px 16px}
 [data-theme=c] .map{border:2px solid var(--line);box-shadow:inset 3px 3px 0 #061617;background-image:linear-gradient(var(--map-line) 1px,transparent 1px),linear-gradient(90deg,var(--map-line) 1px,transparent 1px);background-size:20px 20px}
-.map svg{display:block;width:100%;height:auto}
+.map svg{display:block;width:100%;height:min(240px,24vh)}
 .rt{fill:none;stroke:var(--map-line);stroke-width:2.5;stroke-dasharray:5 6;transition:stroke .3s}
 .rt.on{stroke:var(--map-on);stroke-width:3.5;stroke-dasharray:10 8;animation:flow .8s linear infinite}
 .demo:not([data-state=on]) .rt.on{animation:none;stroke-dasharray:5 6}
@@ -139,7 +140,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 [data-theme=c] .demo[data-state] .status{color:#5FF2E8}
 [data-theme=c] .demo[data-state=off] .status{color:#FFB08A}
 .timer{font-size:14px;color:var(--mute)}
-#connect{position:relative;overflow:hidden;width:100%;border:var(--bw) solid var(--line);border-radius:var(--r);padding:15px;font:700 18px var(--f-disp);
+#connect{position:relative;overflow:hidden;width:100%;border:var(--bw) solid var(--line);border-radius:var(--r);padding:clamp(10px,1.6vh,15px);font:700 18px var(--f-disp);
   background:linear-gradient(135deg,var(--acc),var(--acc-2));color:var(--on-acc);box-shadow:4px 4px 0 var(--shadow)}
 #connect::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--hi)}
 .demo[data-state=connecting] #connect::after{width:100%;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
@@ -243,7 +244,7 @@ footer{border-top:var(--bw) solid var(--line);padding:26px 0;font-size:13px;colo
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 @media (max-width:900px){
-  .hero-in{grid-template-columns:1fr;padding:44px 20px 56px;gap:36px}.demo{justify-self:stretch;max-width:none}
+  .hero-in{grid-template-columns:1fr;padding:44px 20px 56px;gap:36px;min-height:0}.map svg{height:auto}.demo{justify-self:stretch;max-width:none}
   .dl{grid-template-columns:1fr 1fr}.widgets{grid-template-columns:1fr}.span4,.span2,.span3{grid-column:auto}.hint{display:none}
   [data-theme=c] .sun{width:220px;height:220px;bottom:6%}
 }
@@ -287,16 +288,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
     </div>
 
-    <div class="demo" id="demo" data-state="off" aria-label="Interactive demo">
+    <div class="demo" id="demo" data-state="on" aria-label="Interactive demo">
       <div class="bar"><span class="label">Live demo · drag me</span><span class="grip"><i></i><i></i><i></i></span></div>
       <div class="body">
         <div class="map"><svg id="map" viewBox="0 0 400 240" role="img" aria-label="Route from your device through Antler to a server"></svg></div>
         <div class="cities" id="cities"></div>
         <div class="statusrow">
-          <div><div class="label">Status</div><div class="status disp" id="status" aria-live="polite">Not protected</div></div>
+          <div><div class="label">Status</div><div class="status disp" id="status" aria-live="polite">Protected</div></div>
           <div class="timer mono" id="timer">00:00:00</div>
         </div>
-        <button id="connect" class="press">Connect</button>
+        <button id="connect" class="press">Disconnect</button>
         <div class="wifi">
           <div class="top"><span class="label">What the café Wi-Fi sees</span><span class="tag" id="tag">Readable</span></div>
           <div id="wifi" class="mono">GET canvas.campus.edu/courses/week9.pdf</div>
@@ -330,7 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <button data-p="trial">Trial</button><button data-p="exam">Exam weeks</button><button data-p="sem" class="on">Semester</button><button data-p="year">Year</button>
         </div>
         <div class="cal"><div class="cov" id="cov"></div><span>S</span><span>O</span><span>N</span><span>D</span><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span></div>
-        <div class="price"><b id="price">¥88</b><span id="pnote">Sep → Jan, then it just stops</span></div>
+        <div class="price"><b id="price">$15</b><span id="pnote">Sep → Jan, then it just stops</span></div>
       </div></div>
 
       <div class="w span2"><div class="tb"><span>LEAKTEST</span><span>_ □ ×</span></div><div class="in">
@@ -480,7 +481,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   $$(".tile").forEach(function(t){t.addEventListener("click",function(e){e.preventDefault();toast(t.querySelector("b").textContent+" build is a placeholder for now")})});
 
   /* ---- pass picker ---- */
-  var plans={trial:{l:0,w:1.2,p:"Free",n:"72 hours, no card needed"},exam:{l:25,w:8.4,p:"¥15",n:"Two weeks around finals"},sem:{l:0,w:41.7,p:"¥88",n:"Sep → Jan, then it just stops"},year:{l:0,w:100,p:"¥158",n:"All year, summer included"}};
+  var plans={trial:{l:0,w:1.2,p:"Free",n:"72 hours, no card needed"},exam:{l:25,w:8.4,p:"$3",n:"Two weeks around finals"},sem:{l:0,w:41.7,p:"$15",n:"Sep → Jan, then it just stops"},year:{l:0,w:100,p:"$25",n:"All year, summer included"}};
   function plan(k){var p=plans[k];$("#cov").style.left=p.l+"%";$("#cov").style.width=p.w+"%";$("#price").textContent=p.p;$("#pnote").textContent=p.n;pop($("#price"));
     $$("#plans button").forEach(function(b){b.classList.toggle("on",b.dataset.p===k)})}
   $$("#plans button").forEach(function(b){b.addEventListener("click",function(){plan(b.dataset.p)})});plan("sem");
@@ -505,7 +506,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     var f=document.createElement("span");f.className="float";f.textContent="+7 days";f.style.left=d.offsetLeft+"px";f.style.top="-6px";d.parentNode.appendChild(f);setTimeout(function(){f.remove()},950);
     if(days>=95)burst(d)});
 
-  render();
+  state="on";t0=Date.now();timer=setInterval(tick,1000);tick();render();
 })();
 </script>
 </body>
