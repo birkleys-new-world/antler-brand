@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-theme="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antler VPN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Martian+Mono:wght@400;600&family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=Red+Hat+Mono:wght@500;700&family=Bungee&family=Chivo:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Theme tokens: A Night Field, B Field Guide, C Dorm Disk */
+[data-theme=a]{--bg:#0D1512;--surf:#16211D;--line:#2A3A33;--ink:#E8E3D8;--mute:#93A099;--acc:#FF7A45;--on-acc:#0D1512;--acc2:#A8C69F;--shadow:#8a3b1d;
+  --f-disp:"Archivo";--f-body:"Archivo";--f-mono:"Martian Mono",monospace;--stretch:125%;--disp-w:800;--r:6px;--bw:1px}
+[data-theme=b]{--bg:#F1F4F3;--surf:#FFFFFF;--line:#15202B;--ink:#15202B;--mute:#4A5862;--acc:#2F5BD3;--on-acc:#FFFFFF;--acc2:#FFC93C;--shadow:#15202B;
+  --f-disp:"Familjen Grotesk";--f-body:"Atkinson Hyperlegible";--f-mono:"Red Hat Mono",monospace;--stretch:100%;--disp-w:700;--r:8px;--bw:2px}
+[data-theme=c]{--bg:#C3CCD9;--surf:#EEF1F5;--line:#1A1C22;--ink:#1A1C22;--mute:#3E4452;--acc:#2140A8;--on-acc:#FFFFFF;--acc2:#00A3AD;--shadow:#1A1C22;
+  --f-disp:"Bungee";--f-body:"Chivo";--f-mono:"VT323",monospace;--stretch:100%;--disp-w:400;--r:4px;--bw:2px}
+
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body),sans-serif;transition:background .2s,color .2s}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.disp{font-family:var(--f-disp);font-weight:var(--disp-w);font-stretch:var(--stretch);line-height:1.02;letter-spacing:-.01em}
+.mono{font-family:var(--f-mono)}
+[data-theme=c] .mono{font-size:1.25em;line-height:1.1}
+.label{font:600 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+[data-theme=c] .label{font-size:17px;letter-spacing:.06em}
+
+/* nav */
+header{border-bottom:var(--bw) solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:22px}
+.brand svg{color:var(--acc)}
+.switch{display:flex;gap:4px;align-items:center}
+.switch button{font:600 13px var(--f-mono);background:transparent;color:var(--mute);border:var(--bw) solid var(--line);border-radius:var(--r);padding:6px 10px;cursor:pointer}
+.switch button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.switch kbd{font:inherit;opacity:.7;margin-right:4px}
+.switch .hint{font-size:12px;color:var(--mute);margin-right:8px}
+
+/* hero */
+.hero{padding:88px 0 72px;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+[data-theme=c] .hero h1{font-size:clamp(38px,6vw,68px)}
+.hero p.lede{font-size:20px;color:var(--mute);margin:22px 0 30px;max-width:40ch}
+.primary{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--on-acc);text-decoration:none;font-weight:700;padding:15px 22px;border-radius:var(--r);box-shadow:4px 4px 0 var(--shadow);font-size:17px;border:var(--bw) solid var(--line)}
+[data-theme=a] .primary{border-color:var(--acc)}
+.primary:active{translate:3px 3px;box-shadow:1px 1px 0 var(--shadow)}
+.facts{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.facts b{display:block;font:700 30px/1 var(--f-mono);color:var(--ink)}
+[data-theme=c] .facts b{font-size:40px;font-weight:400}
+.facts span{font-size:14px;color:var(--mute)}
+
+/* status card per theme */
+.card{background:var(--surf);border:var(--bw) solid var(--line);border-radius:var(--r);padding:24px}
+[data-theme=b] .card,[data-theme=c] .card{box-shadow:6px 6px 0 var(--shadow)}
+.card .tb{display:none}
+[data-theme=c] .card{padding:0}
+[data-theme=c] .card .tb{display:flex;justify-content:space-between;background:var(--acc);color:#fff;padding:6px 12px;font:400 13px "Bungee";border-bottom:2px solid var(--line)}
+[data-theme=c] .card .in{padding:20px}
+.state{font-size:34px;color:var(--acc);margin:6px 0 4px}
+[data-theme=b] .state{color:#1E7A52}
+[data-theme=c] .state{font:400 38px/1 "VT323";background:#0E2B2D;color:#5FF2E8;padding:10px 12px;border:2px solid var(--line);box-shadow:inset 3px 3px 0 #061617}
+.rows{margin-top:16px}
+.rows div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 40%,transparent);font-size:14px}
+.rows div span:last-child{font-family:var(--f-mono)}
+.ok{color:var(--acc2)}
+[data-theme=b] .ok{color:#1E7A52}
+[data-theme=c] .ok{color:#007A82}
+
+/* downloads */
+.downloads{padding:24px 0 80px}
+.dl-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;gap:16px;flex-wrap:wrap}
+.dl-head h2{font-size:34px}
+.dl{display:grid;grid-template-columns:repeat(5,1fr);border:var(--bw) solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surf)}
+.dl a{display:block;padding:20px 18px;color:var(--ink);text-decoration:none;border-right:var(--bw) solid var(--line)}
+.dl a:last-child{border-right:0}
+.dl a:hover{background:color-mix(in srgb,var(--acc) 12%,var(--surf))}
+.dl b{display:block;font-family:var(--f-disp);font-weight:var(--disp-w);font-stretch:var(--stretch);font-size:19px;margin:10px 0 4px}
+.dl small{color:var(--mute);font-family:var(--f-mono);font-size:12px}
+[data-theme=c] .dl small{font-size:17px}
+.dl .get{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;color:var(--acc)}
+[data-theme=a] .dl .get{color:var(--acc)}
+.dl svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2}
+.dl-note{margin-top:12px;font-size:13px;color:var(--mute)}
+
+/* benefits */
+.benefits{border-top:var(--bw) solid var(--line);padding:80px 0 96px}
+.benefits h2{font-size:clamp(32px,4.5vw,52px);max-width:16ch;margin-bottom:44px}
+.list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.item{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:26px 0;border-top:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.item .n{font:700 15px var(--f-mono);color:var(--acc)}
+[data-theme=c] .item .n{font-size:24px;font-weight:400}
+.item h3{font-family:var(--f-disp);font-weight:var(--disp-w);font-stretch:var(--stretch);font-size:22px;margin-bottom:6px;line-height:1.1}
+[data-theme=c] .item h3{font-size:18px}
+.item p{color:var(--mute)}
+footer{border-top:var(--bw) solid var(--line);padding:26px 0;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding:48px 0 48px;gap:36px}
+  .dl{grid-template-columns:1fr 1fr}.dl a{border-bottom:var(--bw) solid var(--line)}
+  .list{grid-template-columns:1fr}.switch .hint{display:none}
+}
+@media (max-width:480px){.switch button{padding:6px 8px}.switch .tname{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="antler" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square"><path d="M32 60V30"/><path d="M32 30L18 16V4"/><path d="M18 16L8 10"/><path d="M32 30L46 16V4"/><path d="M46 16L56 10"/><path d="M32 42L22 34"/><path d="M32 42L42 34"/></g><g fill="currentColor"><rect x="15" y="1" width="6" height="6"/><rect x="43" y="1" width="6" height="6"/><rect x="5" y="7" width="6" height="6"/><rect x="53" y="7" width="6" height="6"/></g></symbol>
+</svg>
+
+<header><div class="wrap">
+  <a class="brand disp" href="#"><svg width="30" height="30"><use href="#antler"/></svg>Antler</a>
+  <div class="switch" role="group" aria-label="Theme">
+    <span class="hint">Press 1 · 2 · 3</span>
+    <button data-t="a"><kbd>1</kbd><span class="tname">Night Field</span></button>
+    <button data-t="b"><kbd>2</kbd><span class="tname">Field Guide</span></button>
+    <button data-t="c"><kbd>3</kbd><span class="tname">Dorm Disk</span></button>
+  </div>
+</div></header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <div class="label">VPN for students</div>
+      <h1 class="disp" style="margin-top:14px">Every network,<br>your way through.</h1>
+      <p class="lede">Antler connects first time on campus Wi-Fi, stays connected through the night, and keeps no record of where you go.</p>
+      <a class="primary" href="#download">Download free for 72 h</a>
+      <div class="facts">
+        <div><b>3 s</b><span>to connect</span></div>
+        <div><b>0</b><span>browsing logs</span></div>
+        <div><b>5</b><span>devices, one pass</span></div>
+      </div>
+    </div>
+    <div class="card" aria-label="App preview">
+      <div class="tb"><span>ANTLER 1.0</span><span>_ □ ×</span></div>
+      <div class="in">
+        <div class="label">Status</div>
+        <div class="state disp">Protected</div>
+        <div class="mono" style="font-size:13px;color:var(--mute)">via Tokyo-2 · 00:41:07</div>
+        <div class="rows">
+          <div><span>Ping</span><span>23 ms</span></div>
+          <div><span>DNS leak</span><span class="ok">none</span></div>
+          <div><span>Kill switch</span><span>on</span></div>
+          <div><span>Pass</span><span>Fall · 74 days left</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap downloads" id="download">
+    <div class="dl-head"><h2 class="disp">Get Antler</h2><span class="label">v0.1 · placeholder builds</span></div>
+    <div class="dl">
+      <a href="#" data-placeholder><svg viewBox="0 0 28 28"><rect x="3" y="5" width="22" height="14" rx="1"/><path d="M9 23h10"/></svg><b>Windows</b><small>10 / 11 · 64-bit</small><span class="get">Download .exe</span></a>
+      <a href="#" data-placeholder><svg viewBox="0 0 28 28"><rect x="5" y="4" width="18" height="13" rx="1"/><path d="M2 21h24"/></svg><b>macOS</b><small>13+ · Apple silicon</small><span class="get">Download .dmg</span></a>
+      <a href="#" data-placeholder><svg viewBox="0 0 28 28"><rect x="8" y="2" width="12" height="24" rx="2"/><path d="M12 22h4"/></svg><b>iPhone</b><small>iOS 16+</small><span class="get">App Store</span></a>
+      <a href="#" data-placeholder><svg viewBox="0 0 28 28"><rect x="8" y="2" width="12" height="24" rx="2"/><path d="M8 6h12M8 21h12"/></svg><b>Android</b><small>8.0+</small><span class="get">Play / .apk</span></a>
+      <a href="#" data-placeholder><svg viewBox="0 0 28 28"><path d="M4 6h20v16H4z"/><path d="M8 11l3 3-3 3M13 17h6"/></svg><b>Linux</b><small>.deb · .rpm</small><span class="get">Download</span></a>
+    </div>
+    <p class="dl-note" id="dlnote">Builds aren't out yet. These links are placeholders.</p>
+  </section>
+
+  <section class="benefits">
+    <div class="wrap">
+      <div class="label" style="margin-bottom:14px">Why students use it</div>
+      <h2 class="disp">Built for how you actually use a VPN.</h2>
+      <div class="list">
+        <div class="item"><span class="n">01</span><div><h3>Connects on campus Wi-Fi</h3><p>One tap picks the fastest server. Dorms, libraries and cafés all work, first try.</p></div></div>
+        <div class="item"><span class="n">02</span><div><h3>Pay by semester</h3><p>Trial, exam-week, semester or year. No auto-renew traps over the summer.</p></div></div>
+        <div class="item"><span class="n">03</span><div><h3>A log policy you can read</h3><p>We list exactly what we store, which is your billing email and nothing about the sites you visit.</p></div></div>
+        <div class="item"><span class="n">04</span><div><h3>Laptop, phone, tablet</h3><p>One pass covers five devices at once, so you're not choosing which one gets protected.</p></div></div>
+        <div class="item"><span class="n">05</span><div><h3>Leak test built in</h3><p>DNS, IPv6 and a kill switch, checked every time you connect, shown in plain words.</p></div></div>
+        <div class="item"><span class="n">06</span><div><h3>Share with friends</h3><p>Each friend who joins with your code adds seven days to your pass.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Antler · preview build · not a live service</span><span class="mono">themes: 1 Night Field · 2 Field Guide · 3 Dorm Disk</span></div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, map={"1":"a","2":"b","3":"c"};
+  function set(t){root.dataset.theme=t;try{localStorage.setItem("antler-theme",t)}catch(e){}
+    document.querySelectorAll(".switch button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.t===t)});
+    history.replaceState(null,"","#"+({a:1,b:2,c:3})[t]);}
+  var h=location.hash.slice(1), saved=null; try{saved=localStorage.getItem("antler-theme")}catch(e){}
+  set(map[h]||saved||"a");
+  document.addEventListener("keydown",function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA/.test((e.target||{}).tagName))return;
+    if(map[e.key])set(map[e.key]);});
+  document.querySelectorAll(".switch button").forEach(function(b){b.onclick=function(){set(b.dataset.t)}});
+  document.querySelectorAll("[data-placeholder]").forEach(function(a){a.onclick=function(e){e.preventDefault();
+    var n=document.getElementById("dlnote");n.textContent=a.querySelector("b").textContent+" build is a placeholder for now.";}});
+})();
+</script>
+</body>
+</html>
