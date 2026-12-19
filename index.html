@@ -471,6 +471,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .gfoot2 .cols{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){.v-guide *{animation:none!important;transition:none!important}.gfeat .reveal{opacity:1;translate:0 0}}
+/* v7: room, waves, side fades */
+.gnav{height:100px}
+.ghero{padding:4px 0 120px;background:linear-gradient(180deg,#fff 0,#F3F7FF 45%,#EAF0FF 100%)}
+.ghero h1{margin-top:60px}.ghero .sub{margin-top:22px}
+.gstrip{margin-top:52px}.gbadges{margin-top:46px}.gdev{margin-top:76px}
+.gfeat,.gfoot2{position:relative;overflow-x:clip}
+.gfeat.wb{background:linear-gradient(180deg,#EAF0FF,#F4F7FF)}.gfeat.wg{background:linear-gradient(180deg,#E5F6EE,#F2FBF6)}
+.gfeat::before,.gfoot2::before{content:"";position:absolute;left:0;right:0;top:-99px;height:100px;pointer-events:none;background-repeat:repeat-x;background-size:1440px 100px;animation:gwave 38s linear infinite}
+.gfeat.wb::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23EAF0FF%27%20d%3D%27M0%2070%20C240%2046%20480%2046%20720%2070%20S1200%2094%201440%2070%20V100%20H0Z%27/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23D4E0FF%27%20d%3D%27M0%2056%20C240%2024%20480%2024%20720%2056%20S1200%2088%201440%2056%20V100%20H0Z%27/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23BCCEFF%27%20d%3D%27M0%2040%20C240%200%20480%200%20720%2040%20S1200%2080%201440%2040%20V100%20H0Z%27/%3E%3C/svg%3E")}.gfeat.wg::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23E5F6EE%27%20d%3D%27M0%2070%20C240%2046%20480%2046%20720%2070%20S1200%2094%201440%2070%20V100%20H0Z%27/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23C9EEDC%27%20d%3D%27M0%2056%20C240%2024%20480%2024%20720%2056%20S1200%2088%201440%2056%20V100%20H0Z%27/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23A9E2C6%27%20d%3D%27M0%2040%20C240%200%20480%200%20720%2040%20S1200%2080%201440%2040%20V100%20H0Z%27/%3E%3C/svg%3E")}.gfoot2::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%231F2A5C%27%20d%3D%27M0%2070%20C240%2046%20480%2046%20720%2070%20S1200%2094%201440%2070%20V100%20H0Z%27/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%2334437E%27%20d%3D%27M0%2056%20C240%2024%20480%2024%20720%2056%20S1200%2088%201440%2056%20V100%20H0Z%27/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201440%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%234A5A9C%27%20d%3D%27M0%2040%20C240%200%20480%200%20720%2040%20S1200%2080%201440%2040%20V100%20H0Z%27/%3E%3C/svg%3E")}
+@keyframes gwave{from{background-position:0 0,0 0,0 0}to{background-position:1440px 0,-1440px 0,2880px 0}}
+.gfoot2{padding-top:80px}
+.gart img{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;animation:gfloat 6s ease-in-out infinite}
+.gfeat .reveal{transition:opacity .7s ease,translate .9s cubic-bezier(.2,.8,.2,1)}
+.gfeat .gart.reveal{translate:-110px 0}
+.gfeat .reveal:not(.gart){translate:110px 0;transition-delay:.12s}
+.gfeat.rev .gart.reveal{translate:110px 0}
+.gfeat.rev .reveal:not(.gart){translate:-110px 0}
+.gfeat.in .gart.reveal,.gfeat.in .reveal:not(.gart){opacity:1;translate:0 0}
+@media (max-width:900px){.gnav{height:84px}.ghero h1{margin-top:32px}.ghero{padding-bottom:100px}.gfeat .gart.reveal,.gfeat.rev .gart.reveal{translate:-50px 0}.gfeat .reveal:not(.gart),.gfeat.rev .reveal:not(.gart){translate:50px 0}}
+@media (prefers-reduced-motion:reduce){.gfeat .reveal{opacity:1!important;translate:0 0!important}.gfeat::before,.gfoot2::before{animation:none}}
 </style>
 <div class="v-guide">
 <section class="ghero"><div class="gw">
@@ -501,81 +521,35 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section class="gfeat" id="g-f1"><div class="gw">
-  <div class="gart reveal"><svg viewBox="0 0 500 400">
-    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#EEF2FF"/><path d="M60 360h380" stroke="#1F2A5C" stroke-width="3"/>
-    <rect x="170" y="60" width="160" height="290" rx="22" fill="#fff" stroke="#1F2A5C" stroke-width="4"/>
-    <circle cx="250" cy="190" r="58" fill="#3D6BF2"/><circle cx="250" cy="190" r="74" fill="none" stroke="#3D6BF2" stroke-width="3" stroke-dasharray="6 8"/>
-    <g transform="translate(222 162) scale(.875)" color="#fff"><use href="#antler-line" width="64" height="64"/></g>
-    <rect x="200" y="280" width="100" height="26" rx="13" fill="#FF8A3D"/><rect x="200" y="94" width="60" height="8" rx="4" fill="#E3E8F4"/>
-    <path d="M330 120c50-30 90-10 110 30" fill="none" stroke="#1F2A5C" stroke-width="3" stroke-dasharray="7 7"/><path d="M432 132l10 20 12-18" fill="none" stroke="#1F2A5C" stroke-width="3"/>
-    <rect x="360" y="190" width="86" height="46" rx="10" fill="#fff" stroke="#1F2A5C" stroke-width="3"/><text x="403" y="221" text-anchor="middle" font-family="Red Hat Mono" font-weight="500" font-size="20" fill="#3D6BF2">2.8 s</text>
-    <circle cx="96" cy="120" r="14" fill="#FF8A3D"/><circle cx="420" cy="320" r="9" fill="#2FBF8F"/><path d="M80 250l18 0M89 241l0 18" stroke="#3D6BF2" stroke-width="4"/>
-  </svg></div>
+<section class="gfeat wg" id="g-f1"><div class="gw">
+  <div class="gart reveal"><img src="art/feat-1-tap.webp" width="430" height="520" alt="Student tapping one connect button" loading="lazy" decoding="async"></div>
   <div class="reveal"><span class="k">One tap</span><h2>One tap, fastest route</h2><p>Antler pings nearby servers and picks the quickest one for you. Tap once and you're connected in about three seconds, even on crowded dorm Wi-Fi.</p></div>
 </div></section>
 
-<section class="gfeat rev" id="g-f2"><div class="gw">
-  <div class="gart reveal"><svg viewBox="0 0 500 400">
-    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#E9F7F1"/>
-    <circle cx="250" cy="200" r="130" fill="#fff" stroke="#1F2A5C" stroke-width="4"/>
-    <path d="M120 200h260M250 70c-60 70-60 190 0 260M250 70c60 70 60 190 0 260M140 140h220M140 260h220" fill="none" stroke="#C9D3EC" stroke-width="3"/>
-    <path d="M190 150q60-70 130-10M190 150q-20 90 90 110" fill="none" stroke="#3D6BF2" stroke-width="4" stroke-dasharray="8 7"/>
-    <g fill="#FF8A3D" stroke="#1F2A5C" stroke-width="3"><path d="M190 150c-14 0-22 10-22 21 0 14 22 33 22 33s22-19 22-33c0-11-8-21-22-21z"/><path d="M320 130c-12 0-19 9-19 18 0 12 19 28 19 28s19-16 19-28c0-9-7-18-19-18z"/><path d="M280 250c-12 0-19 9-19 18 0 12 19 28 19 28s19-16 19-28c0-9-7-18-19-18z"/></g>
-    <circle cx="190" cy="170" r="6" fill="#fff"/><circle cx="320" cy="147" r="5" fill="#fff"/><circle cx="280" cy="267" r="5" fill="#fff"/>
-    <rect x="356" y="64" width="112" height="40" rx="10" fill="#1F2A5C"/><text x="412" y="90" text-anchor="middle" font-family="Red Hat Mono" font-size="16" fill="#fff">30+ cities</text>
-    <circle cx="80" cy="300" r="12" fill="#2FBF8F"/>
-  </svg></div>
+<section class="gfeat wb rev" id="g-f2"><div class="gw">
+  <div class="gart reveal"><img src="art/feat-2-global.webp" width="510" height="465" alt="Globe with routes between cities" loading="lazy" decoding="async"></div>
   <div class="reveal"><span class="k">Everywhere</span><h2>Wherever class takes you</h2><p>Servers across Asia, Europe and the Americas, picked for low latency to campuses. Library, café, dorm or airport, it's the same one tap.</p></div>
 </div></section>
 
-<section class="gfeat" id="g-f3"><div class="gw">
-  <div class="gart reveal"><svg viewBox="0 0 500 400">
-    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#EEF2FF"/><path d="M60 360h380" stroke="#1F2A5C" stroke-width="3"/>
-    <path d="M250 60l110 40v90c0 80-50 130-110 155-60-25-110-75-110-155v-90z" fill="#fff" stroke="#1F2A5C" stroke-width="4"/>
-    <path d="M250 88l84 30v72c0 62-38 102-84 122z" fill="#3D6BF2"/>
-    <path d="M200 200l34 34 66-70" fill="none" stroke="#FF8A3D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-    <g transform="translate(380 250)"><circle r="34" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><circle r="12" fill="none" stroke="#2FBF8F" stroke-width="6"/><path d="M0-46v14M0 32v14M-46 0h14M32 0h14" stroke="#1F2A5C" stroke-width="7"/></g>
-    <rect x="80" y="230" width="70" height="56" rx="8" fill="#FF8A3D" stroke="#1F2A5C" stroke-width="3"/><path d="M96 230v-16a19 19 0 0 1 38 0v16" fill="none" stroke="#1F2A5C" stroke-width="4"/>
-  </svg></div>
+<section class="gfeat wg" id="g-f3"><div class="gw">
+  <div class="gart reveal"><img src="art/feat-3-secure.webp" width="520" height="451" alt="Shield and padlock in front of a laptop" loading="lazy" decoding="async"></div>
   <div class="reveal"><span class="k">Security</span><h2>Locked down, and you can check</h2><p>WireGuard encryption, a kill switch and a leak test on every connect. We never store the sites you visit, your real IP or your DNS requests.</p>
     <div class="gcert"><span>WireGuard</span><span>Kill switch</span><span>No-logs policy</span></div></div>
 </div></section>
 
-<section class="gfeat rev" id="g-f4"><div class="gw">
-  <div class="gart reveal"><svg viewBox="0 0 500 400">
-    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#FFF1E6"/>
-    <g transform="rotate(-8 170 220)"><rect x="90" y="150" width="160" height="150" rx="14" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><rect x="90" y="150" width="160" height="40" rx="14" fill="#2FBF8F"/><text x="170" y="260" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="34" fill="#1F2A5C">$4.99</text><text x="170" y="178" text-anchor="middle" font-family="Red Hat Mono" font-size="16" fill="#fff">WEEK</text></g>
-    <g transform="rotate(6 330 200)"><rect x="250" y="110" width="170" height="170" rx="14" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><rect x="250" y="110" width="170" height="44" rx="14" fill="#3D6BF2"/><text x="335" y="139" text-anchor="middle" font-family="Red Hat Mono" font-size="16" fill="#fff">MONTH</text><text x="335" y="232" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="40" fill="#1F2A5C">$14.99</text></g>
-    <circle cx="400" cy="320" r="30" fill="#FF8A3D" stroke="#1F2A5C" stroke-width="4"/><text x="400" y="330" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="28" fill="#fff">$</text>
-    <path d="M70 110l16 0M78 102l0 16" stroke="#FF8A3D" stroke-width="4"/>
-  </svg></div>
+<section class="gfeat wb rev" id="g-f4"><div class="gw">
+  <div class="gart reveal"><img src="art/feat-4-passes.webp" width="508" height="467" alt="Calendar, coins and a pass card" loading="lazy" decoding="async"></div>
   <div class="reveal"><span class="k">Short passes</span><h2>Pay for a day, a week or a month</h2><p>No yearly lock-in and nothing auto-renews. Buy exactly as much time as you need, and stop whenever you want.</p>
     <div class="gplans2"><div><small>Day trial</small><b>Free</b></div><div><small>Week</small><b>$4.99</b></div><div class="top"><small>Month</small><b>$14.99</b></div><div><small>Quarter</small><b>$19.99</b></div></div></div>
 </div></section>
 
-<section class="gfeat" id="g-f5"><div class="gw">
-  <div class="gart reveal"><svg viewBox="0 0 500 400">
-    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#EEF2FF"/><path d="M50 340h400" stroke="#1F2A5C" stroke-width="3"/>
-    <rect x="90" y="120" width="230" height="150" rx="10" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><path d="M70 285h270l-14 22H84z" fill="#C9D3EC" stroke="#1F2A5C" stroke-width="4"/>
-    <rect x="110" y="140" width="190" height="20" rx="4" fill="#3D6BF2"/><rect x="110" y="172" width="120" height="10" rx="5" fill="#E3E8F4"/><rect x="110" y="192" width="150" height="10" rx="5" fill="#E3E8F4"/>
-    <rect x="330" y="170" width="90" height="140" rx="12" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><rect x="342" y="186" width="66" height="16" rx="4" fill="#FF8A3D"/>
-    <rect x="392" y="230" width="56" height="100" rx="10" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><circle cx="420" cy="312" r="5" fill="#1F2A5C"/>
-    <path d="M250 100q80-60 140 60" fill="none" stroke="#3D6BF2" stroke-width="3" stroke-dasharray="7 7"/><circle cx="250" cy="100" r="8" fill="#2FBF8F"/>
-  </svg></div>
+<section class="gfeat wg" id="g-f5"><div class="gw">
+  <div class="gart reveal"><img src="art/feat-5-devices.webp" width="520" height="402" alt="Laptop, tablet and phone protected together" loading="lazy" decoding="async"></div>
   <div class="reveal"><span class="k">All devices</span><h2>One account, five devices</h2><p>Laptop, phone and tablet on one pass, all online at the same time. Apps for Windows, macOS, iPhone, Android and Linux.</p></div>
 </div></section>
 
-<section class="gfeat rev" id="g-f6"><div class="gw">
-  <div class="gart reveal"><svg viewBox="0 0 500 400">
-    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#E9F7F1"/>
-    <rect x="90" y="90" width="210" height="100" rx="18" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><path d="M120 190l-10 34 40-34" fill="#fff" stroke="#1F2A5C" stroke-width="4" stroke-linejoin="round"/>
-    <rect x="114" y="118" width="150" height="12" rx="6" fill="#E3E8F4"/><rect x="114" y="144" width="110" height="12" rx="6" fill="#E3E8F4"/>
-    <rect x="210" y="210" width="210" height="96" rx="18" fill="#3D6BF2" stroke="#1F2A5C" stroke-width="4"/><path d="M390 306l14 32-44-32" fill="#3D6BF2" stroke="#1F2A5C" stroke-width="4" stroke-linejoin="round"/>
-    <rect x="234" y="236" width="150" height="12" rx="6" fill="#fff" opacity=".85"/><rect x="234" y="262" width="100" height="12" rx="6" fill="#fff" opacity=".85"/>
-    <g transform="translate(380 120)"><path d="M-34 6a34 34 0 0 1 68 0" fill="none" stroke="#1F2A5C" stroke-width="6"/><rect x="-42" y="0" width="18" height="32" rx="6" fill="#FF8A3D" stroke="#1F2A5C" stroke-width="3"/><rect x="24" y="0" width="18" height="32" rx="6" fill="#FF8A3D" stroke="#1F2A5C" stroke-width="3"/></g>
-    <circle cx="90" cy="300" r="12" fill="#FF8A3D"/>
-  </svg></div>
+<section class="gfeat wb rev" id="g-f6"><div class="gw">
+  <div class="gart reveal"><img src="art/feat-6-support.webp" width="520" height="380" alt="Support agent with a headset" loading="lazy" decoding="async"></div>
   <div class="reveal"><span class="k">Support</span><h2>Real people, around the clock</h2><p>Stuck before a deadline? Message us any time, day or night, and a person who knows networks will help you get back online.</p></div>
 </div></section>
 
