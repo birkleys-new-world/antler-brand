@@ -377,274 +377,236 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="wrap"><span>Antler · preview build · not a live service</span><span class="mono">Antler 1.0 · made for campus</span></div></footer>
 </div>
 <style>
-[data-theme=g]{--bg:#F4F6F5;--surf:#FFFFFF;--ink:#15202B;--mute:#4A5862;--line:#15202B;--soft:#D3DCE0;--acc:#2F5BD3;--hi:#FFC93C;--good:#1E7A52;--bad:#BF3A22;
-  --f-body:"Atkinson Hyperlegible";--f-disp:"Familjen Grotesk";--f-mono:"Red Hat Mono",monospace}
+[data-theme=g]{--bg:#FFFFFF;--ink:#1F2A44;--mute:#5E6678;--soft:#E3E8F4;--acc:#3D6BF2;--acc2:#2A4FD0;--navy:#1F2A5C;--org:#FF8A3D;--mint:#2FBF8F;--tint:#F3F6FD}
 [data-theme=c] .v-guide,[data-theme=g] .v-retro{display:none}
-.v-guide{color:var(--ink)}
-.gw{max-width:1120px;margin:0 auto;padding:0 24px}
-.gh{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.02}
-.gk{font:500 13px/1 "Red Hat Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
-.gsec{padding:clamp(72px,12vh,128px) 0}
-.gsec h2{font-size:clamp(34px,5vw,60px);max-width:18ch}
-.glede{font-size:19px;color:var(--mute);max-width:52ch;margin-top:16px}
-/* top */
-.gtop{position:relative;overflow:hidden;background:radial-gradient(55% 70% at 82% 35%,#DCE6FF,transparent 70%),radial-gradient(40% 50% at 8% 95%,#FFF1C4,transparent 70%),var(--bg)}
-.gbrand{display:inline-flex;align-items:center;gap:10px;font:700 26px "Familjen Grotesk",sans-serif;color:var(--ink);text-decoration:none;padding-top:28px}
-.gbrand svg{width:34px;height:34px;color:var(--acc)}
-.gtop-in{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:calc(100vh - 220px);padding:32px 0 48px}
-.gtop h1{font-size:clamp(48px,min(7.2vw,11vh),96px)}
-.gtop h1 em{font-style:normal;color:var(--acc)}
-.gbtn{display:inline-block;margin-top:30px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;padding:16px 24px;border-radius:8px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:translate .14s cubic-bezier(.3,1.55,.5,1),box-shadow .14s}
-.gbtn:active{translate:3px 3px;box-shadow:1px 1px 0 var(--ink)}
-.gorbit{position:relative;aspect-ratio:1;max-width:min(440px,52vh);width:100%;justify-self:center}
-.gorbit .ring{position:absolute;border:2px dashed #9DB3E8;border-radius:50%;animation:gspin 46s linear infinite}
-.gorbit .r1{inset:0}.gorbit .r2{inset:17%;border-color:#B9C8EC;animation-direction:reverse;animation-duration:30s}
-.gorbit .dot{position:absolute;inset:0;animation:gspin 7s linear infinite}
-.gorbit .dot::after{content:"";position:absolute;top:-7px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:var(--hi);border:2px solid var(--ink)}
-.gorbit .dot.d2{inset:17%;animation-duration:5s;animation-direction:reverse}
-@keyframes gspin{to{rotate:360deg}}
-.gcore{position:absolute;inset:34%;border-radius:50%;background:linear-gradient(145deg,#4471EA,#1F46B8);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(47,91,211,.12),0 0 0 30px rgba(47,91,211,.06)}
-.gcore svg{width:48%;height:48%;color:#fff}
-.gchip{position:absolute;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:7px 11px;font:500 13px "Red Hat Mono",monospace;white-space:nowrap;box-shadow:3px 3px 0 var(--ink)}
-.gchip i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);margin-right:7px}
-.gstats{background:var(--hi);border-block:2px solid var(--ink)}
-.gstats .gw{display:grid;grid-template-columns:repeat(4,1fr)}
-.gstat{padding:26px 20px;border-left:2px solid var(--ink)}
-.gstat:first-child{border-left:0}
-.gstat b{font:500 clamp(44px,6vw,76px)/1 "Red Hat Mono",monospace}
-.gstat sup{font:500 22px "Red Hat Mono",monospace;margin-left:4px;vertical-align:top}
-.gstat span{display:block;margin-top:8px;font-weight:700}
-/* journey */
-.gjour{display:grid;grid-template-columns:1fr 1.25fr;gap:60px}
-.gjour .stick{position:sticky;top:14vh;align-self:start}
-.gsteps{position:relative;padding-left:62px;margin-top:8px}
-.gsteps::before,.gsteps .fill{content:"";position:absolute;left:19px;top:0;width:4px;border-radius:2px}
-.gsteps::before{bottom:0;background:var(--soft)}
-.gsteps .fill{height:calc(var(--p,0) * 100%);background:var(--acc)}
-.gstep{position:relative;padding-bottom:76px}
-.gstep:last-child{padding-bottom:0}
-.gstep .n{position:absolute;left:-62px;top:-4px;width:42px;height:42px;border-radius:50%;background:var(--surf);border:3px solid var(--soft);display:grid;place-items:center;font:500 16px "Red Hat Mono",monospace;transition:background .3s,border-color .3s,color .3s}
-.gstep.in .n{border-color:var(--acc);background:var(--acc);color:#fff}
-.gstep h3{font:700 28px/1.1 "Familjen Grotesk",sans-serif;margin-bottom:8px}
-.gstep p{color:var(--mute);max-width:44ch}
-.gpic{margin-top:18px;background:var(--surf);border:1.5px solid var(--soft);border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:500 14px "Red Hat Mono",monospace}
-.gpic svg{width:34px;height:34px;flex:none;stroke:var(--ink);fill:none;stroke-width:2}
-.gpic .arrow{color:var(--acc);font-weight:500}
-.gpic .hl{background:#EAF0FF;color:var(--acc);border-radius:4px;padding:2px 6px}
-.groute{display:grid;gap:6px;width:100%}
-.groute div{display:grid;grid-template-columns:90px 1fr 56px;align-items:center;gap:10px}
-.groute i{height:8px;border-radius:2px;background:var(--soft)}
-.groute .best i{background:var(--acc)}
-.groute .best{color:var(--acc)}
-/* split */
-.gsplit{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-top:40px}
-.gpane{padding:28px}
-.gpane.bad{background:#FBEDEA}.gpane.good{background:#E6F3EC;border-left:2px solid var(--ink)}
-.gpane h3{font:700 22px "Familjen Grotesk",sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.gtag{font:500 12px "Red Hat Mono",monospace;padding:4px 8px;border-radius:4px;color:#fff;letter-spacing:.06em;text-transform:uppercase}
-.bad .gtag{background:var(--bad)}.good .gtag{background:var(--good)}
-.gfeed{list-style:none;padding:0;margin-top:18px;font:500 15px "Red Hat Mono",monospace;display:grid;gap:8px}
-.gfeed li{background:rgba(255,255,255,.75);border-radius:6px;padding:9px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* chart */
-.gchart{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;margin-top:40px;align-items:start}
-.gbar{margin-bottom:22px}
-.gbar .t{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
-.gbar .t span:last-child{font:500 15px "Red Hat Mono",monospace}
-.gbar .track{height:30px;background:var(--surf);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
-.gbar .v{height:100%;width:0;background:repeating-linear-gradient(135deg,var(--acc) 0 12px,#4471EA 12px 24px);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.gbar.in .v{width:var(--w)}
-.gbig{background:var(--ink);color:#fff;border-radius:12px;padding:30px}
-.gbig b{display:block;font:500 clamp(56px,7vw,80px)/1 "Red Hat Mono",monospace;color:var(--hi);margin-bottom:10px}
-.gsrc{font-size:13px;color:var(--mute);margin-top:14px}
-.gbig .gsrc{color:#B7C2CC}
-/* map */
-.gmap{position:relative;margin-top:40px;aspect-ratio:2.3;border-radius:12px;background:#15202B radial-gradient(#33475A 1.4px,transparent 1.7px) 0 0/14px 14px;overflow:hidden}
-.gmap svg{position:absolute;inset:0;width:100%;height:100%}
-.garc{fill:none;stroke:#FFC93C;stroke-width:2;stroke-dasharray:6 6;opacity:.85;animation:garc 1.2s linear infinite;vector-effect:non-scaling-stroke}
-@keyframes garc{to{stroke-dashoffset:-12}}
-.gnode{position:absolute;translate:-50% -50%}
-.gnode i{display:block;width:14px;height:14px;border-radius:50%;background:var(--hi);border:2px solid #15202B;position:relative}
-.gnode i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--hi);animation:gping 2.2s ease-out infinite}
-@keyframes gping{to{transform:scale(3);opacity:0}}
-.gnode span{position:absolute;left:20px;top:-3px;font:500 13px "Red Hat Mono",monospace;color:#fff;white-space:nowrap}
-.gnode.home i{background:#7FA2FF}.gnode.home i::after{border-color:#7FA2FF}
-.gnode.l span{left:auto;right:20px}
-/* logs */
-.glogs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
-.glist{background:var(--surf);border-radius:12px;border:1.5px solid var(--soft);padding:26px}
-.glist h3{font:700 22px "Familjen Grotesk",sans-serif;margin-bottom:10px}
-.glist ul{padding:0;margin:0}
-.glist li{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--soft)}
-.gic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
-.gic svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none}
-.gic.ok{background:var(--good)}.gic.no{background:var(--mute)}
-/* pricing */
-.gplans{display:grid;gap:12px;margin-top:40px}
-.gplan{display:grid;grid-template-columns:220px 1fr 110px;align-items:center;gap:20px;border:2px solid var(--ink);border-radius:10px;padding:16px 20px;background:var(--surf)}
-.gplan .nm{font:700 20px "Familjen Grotesk",sans-serif}
-.gplan small{display:block;font:500 13px "Red Hat Mono",monospace;color:var(--mute);margin-top:2px}
-.gtr{height:14px;border-radius:3px;background:var(--soft);overflow:hidden}
-.gtr i{display:block;height:100%;min-width:6px;background:var(--acc)}
-.gplan b{font:500 26px "Red Hat Mono",monospace;text-align:right;white-space:nowrap}
-.gplan.top{background:var(--acc);color:#fff;box-shadow:5px 5px 0 var(--ink)}
-.gplan.top small{color:#DCE6FF}.gplan.top .gtr{background:rgba(255,255,255,.3)}.gplan.top .gtr i{background:var(--hi)}
-/* downloads + end */
-.gdl{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:36px}
-.gdl a{background:var(--surf);border:1.5px solid var(--soft);border-radius:10px;padding:20px;color:var(--ink);text-decoration:none;transition:border-color .15s,background-color .15s}
-.gdl a:hover{border-color:var(--acc);background:#EEF3FF}
-.gdl b{display:block;font:700 20px "Familjen Grotesk",sans-serif;margin:12px 0 2px}
-.gdl small{color:var(--mute);font:500 13px "Red Hat Mono",monospace}
-.gdl svg{width:30px;height:30px;stroke:var(--acc);fill:none;stroke-width:2}
-.gend{background:var(--acc);color:#fff;text-align:center;padding:clamp(64px,10vh,110px) 24px}
-.gend h2{font-size:clamp(34px,5vw,58px);margin:0 auto}
-.gend .gbtn{background:var(--hi);color:var(--ink)}
-.gfoot{padding:24px 0;font-size:13px;color:var(--mute)}
+.v-guide{color:var(--ink);font:17px/1.8 "Atkinson Hyperlegible",system-ui,sans-serif;background:#fff}
+.v-guide .gw{max-width:1180px;margin:0 auto;padding:0 28px}
+.v-guide h1,.v-guide h2,.v-guide h3{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacing:-.01em}
+/* nav */
+.gnav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.gnav .logo{display:flex;align-items:center;gap:10px;font:700 24px "Familjen Grotesk",sans-serif;color:var(--ink);text-decoration:none}
+.gnav .logo span{width:36px;height:36px;border-radius:9px;background:linear-gradient(145deg,#5A86FF,var(--acc2));display:grid;place-items:center}
+.gnav .logo svg{width:22px;height:22px;color:#fff}
+.gnav nav{display:flex;gap:34px;font-size:16px}
+.gnav nav a{color:var(--mute);text-decoration:none}.gnav nav a:first-child{color:var(--acc);font-weight:700}
+.gnav nav a:hover{color:var(--acc)}
+.gpill{background:var(--acc);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:999px;font-size:15px;transition:background .15s}
+.gpill:hover{background:var(--acc2)}
+/* hero */
+.ghero{text-align:center;padding:48px 0 0;background:linear-gradient(180deg,#fff 0,#F3F6FD 100%);overflow:hidden}
+.ghero h1{font-size:clamp(44px,6vw,76px);line-height:1.08}
+.ghero .sub{color:var(--mute);font-size:19px;margin-top:14px}
+.gstrip{display:flex;justify-content:center;gap:0;margin:34px auto 0;max-width:760px}
+.gstrip div{flex:1;padding:0 20px;border-left:1px solid var(--soft)}
+.gstrip div:first-child{border-left:0}
+.gstrip b{display:block;font:700 40px/1.1 "Familjen Grotesk",sans-serif;color:var(--acc)}
+.gstrip b small{font-size:20px;margin-left:3px}
+.gstrip span{color:var(--mute);font-size:15px}
+.gbadges{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+.gbadge{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;border-radius:10px;padding:10px 18px;text-align:left;line-height:1.2;transition:translate .15s,background .15s}
+.gbadge:hover{translate:0 -2px;background:#2B3A7A}
+.gbadge svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8}
+.gbadge small{display:block;font-size:11px;opacity:.75}.gbadge b{font-size:16px}
+.gbadge.alt{background:#fff;color:var(--ink);border:1.5px solid var(--soft)}.gbadge.alt svg{stroke:var(--ink)}.gbadge.alt:hover{background:var(--tint)}
+/* device mockup */
+.gdev{position:relative;max-width:900px;margin:56px auto 0;height:430px}
+.glap{position:absolute;left:8%;right:0;bottom:0;height:400px}
+.glap .scr{position:absolute;inset:0 4% 26px;background:#fff;border:12px solid #232A3D;border-bottom-width:16px;border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 30px 60px rgba(31,42,92,.18)}
+.glap .base{position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(#D9DEE9,#B9C0CF);border-radius:0 0 14px 14px}
+.gbrow{height:30px;background:#EEF1F7;display:flex;align-items:center;gap:6px;padding:0 12px}
+.gbrow i{width:9px;height:9px;border-radius:50%;background:#D0D6E2}
+.gbrow span{margin-left:14px;height:16px;flex:0 0 46%;background:#fff;border-radius:8px}
+.gpage{padding:26px 30px;display:grid;gap:12px}
+.gpage i{display:block;height:12px;border-radius:6px;background:#EEF1F7}
+.gapp{position:absolute;right:7%;top:46px;width:250px;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(31,42,92,.2);padding:18px;text-align:center}
+.gapp .ring{width:96px;height:96px;margin:4px auto 10px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) var(--a,0deg),#E6EBF7 0);transition:--a 1s}
+.gapp .ring div{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.gapp .ring svg{width:38px;height:38px;color:var(--acc)}
+.gapp b{display:block;font:700 18px "Familjen Grotesk",sans-serif}
+.gapp .t{font:500 14px "Red Hat Mono",monospace;color:var(--mute)}
+.gapp .bt{margin-top:12px;background:var(--acc);color:#fff;border-radius:999px;padding:8px;font-weight:700;font-size:14px}
+.gphone{position:absolute;left:0;bottom:0;width:200px;height:400px;background:#232A3D;border-radius:30px;padding:10px;box-shadow:0 30px 60px rgba(31,42,92,.25)}
+.gphone .in{height:100%;border-radius:22px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.gphone .top{background:linear-gradient(135deg,#5A86FF,var(--acc2));color:#fff;padding:26px 16px 18px;font:700 15px "Familjen Grotesk",sans-serif;text-align:left}
+.gphone .top small{display:block;font:500 12px "Red Hat Mono",monospace;opacity:.85}
+.gphone ul{list-style:none;margin:0;padding:6px 14px;font-size:13px;text-align:left}
+.gphone li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #EEF1F7}
+.gphone li span:last-child{font-family:"Red Hat Mono",monospace;color:#1E7A52}
+.gphone li.on{color:var(--acc);font-weight:700}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+/* feature rows */
+.gfeat{padding:110px 0}
+.gfeat:nth-of-type(even){background:var(--tint)}
+.gfeat .gw{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.gfeat.rev .gart{order:2}
+.gfeat h2{font-size:clamp(32px,3.6vw,44px);line-height:1.15;margin-bottom:18px}
+.gfeat p{color:var(--mute);font-size:18px;max-width:46ch}
+.gfeat .k{display:inline-block;color:var(--acc);font-weight:700;font-size:15px;margin-bottom:10px}
+.gart svg{display:block;width:100%;max-width:500px;margin:0 auto;height:auto;animation:gfloat 6s ease-in-out infinite}
+@keyframes gfloat{50%{translate:0 -10px}}
+.gfeat .reveal{opacity:0;translate:0 26px;transition:opacity .6s,translate .6s cubic-bezier(.2,.8,.2,1)}
+.gfeat.in .reveal{opacity:1;translate:0 0}
+.gcert{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.gcert span{border:1.5px solid var(--soft);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:700;background:#fff}
+.gplans2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px;max-width:520px}
+.gplans2 div{background:#fff;border:1.5px solid var(--soft);border-radius:12px;padding:14px 8px;text-align:center;line-height:1.3;transition:translate .15s,border-color .15s}
+.gplans2 div:hover{translate:0 -3px;border-color:var(--acc)}
+.gplans2 b{display:block;font:700 20px "Familjen Grotesk",sans-serif;margin-top:4px}
+.gplans2 small{color:var(--mute);font-size:13px}
+.gplans2 .top{background:var(--acc);border-color:var(--acc);color:#fff}.gplans2 .top small{color:#DCE6FF}
+/* footer */
+.gfoot2{background:var(--navy);color:#C9D1EA;padding:64px 0 30px;font-size:15px}
+.gfoot2 .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+.gfoot2 h3{color:#fff;font-size:17px;margin-bottom:12px}
+.gfoot2 a{display:block;color:#C9D1EA;text-decoration:none;line-height:2.1}.gfoot2 a:hover{color:#fff}
+.gfoot2 .logo{color:#fff}
+.gfoot2 .legal{border-top:1px solid #34407A;margin-top:40px;padding-top:20px;font-size:13px}
 @media (max-width:900px){
-  .gtop-in,.gjour,.gchart,.glogs,.gsplit{grid-template-columns:1fr}.gtop-in{min-height:0}
-  .gorbit{max-width:320px}.gjour .stick{position:static}
-  .gstats .gw{grid-template-columns:1fr 1fr}.gstat:nth-child(3){border-left:0}.gstat:nth-child(n+3){border-top:2px solid var(--ink)}
-  .gpane.good{border-left:0;border-top:2px solid var(--ink)}
-  .gdl{grid-template-columns:1fr 1fr}
-  .gplan{grid-template-columns:1fr auto;gap:10px 14px}.gtr{grid-column:1/-1;grid-row:2}
-  .gmap{aspect-ratio:1.3}
+  .gnav nav{display:none}
+  .gstrip{flex-wrap:wrap}.gstrip div{flex:1 1 30%;padding:0 8px}.gstrip b{font-size:30px}
+  .gdev{height:auto;margin:40px auto 0;display:flex;justify-content:center}.glap{display:none}.gphone{position:relative;height:380px;margin-bottom:-60px}
+  .ghero{padding-bottom:60px}
+  .gfeat{padding:64px 0}.gfeat .gw{grid-template-columns:1fr;gap:30px}.gfeat.rev .gart{order:0}
+  .gplans2{grid-template-columns:1fr 1fr}
+  .gfoot2 .cols{grid-template-columns:1fr 1fr}
 }
-@media (prefers-reduced-motion:reduce){.v-guide *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.v-guide *{animation:none!important;transition:none!important}.gfeat .reveal{opacity:1;translate:0 0}}
 </style>
 <div class="v-guide">
-<section class="gtop"><div class="gw">
-  <a class="gbrand" href="#2"><svg><use href="#antler-line"/></svg>Antler</a>
-  <div class="gtop-in">
-    <div>
-      <div class="gk">VPN for students</div>
-      <h1 class="gh">The VPN that<br><em>just connects.</em></h1>
-      <p class="glede">Built for campus Wi-Fi. One tap, three seconds, nothing logged. Pay by the day, week, month or quarter.</p>
-      <a class="gbtn" href="#g-dl">Try free for 24 hours</a>
+<section class="ghero"><div class="gw">
+  <div class="gnav"><a class="logo" href="#2"><span><svg viewBox="0 0 64 64"><use href="#antler-line"/></svg></span>Antler</a>
+    <nav><a href="#2">Home</a><a href="#g-f1">Features</a><a href="#g-f4">Pricing</a><a href="#g-f6">Help</a></nav>
+    <a class="gpill" href="#g-dl">Download</a></div>
+  <h1>The VPN that just connects</h1>
+  <p class="sub">Made for campus Wi-Fi. One tap, three seconds, nothing logged.</p>
+  <div class="gstrip">
+    <div><b>3<small>s</small></b><span>Instant connect</span></div>
+    <div><b>24<small>h</small></b><span>Free trial</span></div>
+    <div><b>5</b><span>Devices per pass</span></div>
+  </div>
+  <div class="gbadges" id="g-dl">
+    <a class="gbadge" href="#"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+    <a class="gbadge" href="#"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+    <a class="gbadge alt" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8"/></svg><span><small>Download for</small><b>Windows</b></span></a>
+    <a class="gbadge alt" href="#"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1"/><path d="M2 19h20"/></svg><span><small>Download for</small><b>macOS</b></span></a>
+  </div>
+  <div class="gdev" aria-hidden="true">
+    <div class="glap"><div class="scr"><div class="gbrow"><i></i><i></i><i></i><span></span></div>
+      <div class="gpage"><i style="width:40%;height:22px"></i><i style="width:85%"></i><i style="width:78%"></i><i style="width:62%"></i><i style="width:80%;height:90px;border-radius:10px"></i><i style="width:70%"></i></div></div>
+      <div class="base"></div>
+      <div class="gapp"><div class="ring" id="gring"><div><svg viewBox="0 0 64 64"><use href="#antler-line"/></svg></div></div><b id="gstate">Connected</b><div class="t" id="gtime">Tokyo · 00:00:00</div><div class="bt">Disconnect</div></div>
     </div>
-    <div class="gorbit" aria-hidden="true">
-      <div class="ring r1"></div><div class="ring r2"></div><div class="dot"></div><div class="dot d2"></div>
-      <div class="gcore"><svg viewBox="0 0 64 64"><use href="#antler-line"/></svg></div>
-      <span class="gchip" style="top:4%;left:58%"><i></i>Tokyo 23 ms</span>
-      <span class="gchip" style="top:44%;left:-6%"><i></i>Hong Kong 31 ms</span>
-      <span class="gchip" style="top:84%;left:46%"><i></i>Singapore 58 ms</span>
-    </div>
-  </div>
-</div></section>
-<section class="gstats"><div class="gw">
-  <div class="gstat"><b data-count="3">3</b><sup>s</sup><span>to connect</span></div>
-  <div class="gstat"><b data-count="24">24</b><sup>h</sup><span>free trial</span></div>
-  <div class="gstat"><b data-count="0">0</b><span>browsing logs kept</span></div>
-  <div class="gstat"><b data-count="5">5</b><span>devices per pass</span></div>
-</div></section>
-
-<section class="gsec"><div class="gw gjour">
-  <div class="stick"><div class="gk">01 · How it works</div><h2 class="gh">How one request travels.</h2><p class="glede">From your laptop in the library to the site you asked for, in four steps.</p></div>
-  <div class="gsteps"><div class="fill"></div>
-    <div class="gstep"><span class="n">1</span><h3>You tap connect</h3><p>Antler starts the tunnel before anything leaves your device. Campus and café Wi-Fi can't read what goes through it.</p>
-      <div class="gpic"><svg viewBox="0 0 34 34"><rect x="4" y="7" width="26" height="16" rx="1"/><path d="M1 28h32"/></svg><span class="arrow">→</span><span class="hl">tunnel up · 2.8 s</span></div></div>
-    <div class="gstep"><span class="n">2</span><h3>It gets locked</h3><p>Your traffic is encrypted with WireGuard, the same modern protocol security teams use.</p>
-      <div class="gpic"><svg viewBox="0 0 34 34"><rect x="7" y="15" width="20" height="15" rx="2"/><path d="M11 15v-4a6 6 0 0 1 12 0v4"/></svg><span>canvas.campus.edu</span><span class="arrow">→</span><span class="hl">9f3a 77c1 e02b</span></div></div>
-    <div class="gstep"><span class="n">3</span><h3>The fastest route wins</h3><p>Antler pings nearby servers and picks the quickest one. No server list to scroll through.</p>
-      <div class="gpic"><div class="groute"><div class="best"><span>Tokyo</span><i style="width:88%"></i><span>23 ms</span></div><div><span>Hong Kong</span><i style="width:74%"></i><span>31 ms</span></div><div><span>Frankfurt</span><i style="width:18%"></i><span>212 ms</span></div></div></div></div>
-    <div class="gstep"><span class="n">4</span><h3>The site sees Antler, not you</h3><p>Websites see an Antler address. Your real IP and your location stay with you.</p>
-      <div class="gpic"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13"/><path d="M4 17h26M17 4c-6 7-6 19 0 26M17 4c6 7 6 19 0 26"/></svg><span>visitor IP</span><span class="arrow">=</span><span class="hl">203.0.113.24 · Antler Tokyo</span></div></div>
+    <div class="gphone"><div class="in"><div class="top">Antler<small>Protected · 23 ms</small></div>
+      <ul><li class="on"><span>Tokyo</span><span>23 ms</span></li><li><span>Hong Kong</span><span>31 ms</span></li><li><span>Singapore</span><span>58 ms</span></li><li><span>Seoul</span><span>44 ms</span></li><li><span>Los Angeles</span><span>148 ms</span></li><li><span>Frankfurt</span><span>212 ms</span></li></ul></div></div>
   </div>
 </div></section>
 
-<section class="gsec" style="background:var(--surf)"><div class="gw">
-  <div class="gk">02 · Why bother</div><h2 class="gh">Same café. Two very different views.</h2>
-  <p class="glede">Public Wi-Fi owners can see which sites you open. Here's the same five minutes of browsing, with and without Antler.</p>
-  <div class="gsplit">
-    <div class="gpane bad"><h3>Without a VPN <span class="gtag">Readable</span></h3><ul class="gfeed"><li>canvas.campus.edu/courses/week9.pdf</li><li>youtube.com/watch?v=lecture-12</li><li>mail.google.com/send</li><li>github.com/you/thesis-draft</li><li>scholar.google.com/?q=antler+growth</li></ul></div>
-    <div class="gpane good"><h3>With Antler <span class="gtag">Encrypted</span></h3><ul class="gfeed" id="gnoise"><li></li><li></li><li></li><li></li><li></li></ul></div>
-  </div>
+<section class="gfeat" id="g-f1"><div class="gw">
+  <div class="gart reveal"><svg viewBox="0 0 500 400">
+    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#EEF2FF"/><path d="M60 360h380" stroke="#1F2A5C" stroke-width="3"/>
+    <rect x="170" y="60" width="160" height="290" rx="22" fill="#fff" stroke="#1F2A5C" stroke-width="4"/>
+    <circle cx="250" cy="190" r="58" fill="#3D6BF2"/><circle cx="250" cy="190" r="74" fill="none" stroke="#3D6BF2" stroke-width="3" stroke-dasharray="6 8"/>
+    <g transform="translate(222 162) scale(.875)" color="#fff"><use href="#antler-line" width="64" height="64"/></g>
+    <rect x="200" y="280" width="100" height="26" rx="13" fill="#FF8A3D"/><rect x="200" y="94" width="60" height="8" rx="4" fill="#E3E8F4"/>
+    <path d="M330 120c50-30 90-10 110 30" fill="none" stroke="#1F2A5C" stroke-width="3" stroke-dasharray="7 7"/><path d="M432 132l10 20 12-18" fill="none" stroke="#1F2A5C" stroke-width="3"/>
+    <rect x="360" y="190" width="86" height="46" rx="10" fill="#fff" stroke="#1F2A5C" stroke-width="3"/><text x="403" y="221" text-anchor="middle" font-family="Red Hat Mono" font-weight="500" font-size="20" fill="#3D6BF2">2.8 s</text>
+    <circle cx="96" cy="120" r="14" fill="#FF8A3D"/><circle cx="420" cy="320" r="9" fill="#2FBF8F"/><path d="M80 250l18 0M89 241l0 18" stroke="#3D6BF2" stroke-width="4"/>
+  </svg></div>
+  <div class="reveal"><span class="k">One tap</span><h2>One tap, fastest route</h2><p>Antler pings nearby servers and picks the quickest one for you. Tap once and you're connected in about three seconds, even on crowded dorm Wi-Fi.</p></div>
 </div></section>
 
-<section class="gsec"><div class="gw">
-  <div class="gk">03 · The research</div><h2 class="gh">How students actually pick a VPN.</h2>
-  <div class="gchart">
-    <div>
-      <div class="gbar" style="--w:59%"><div class="t"><span>Reputation came first</span><span>19 / 32</span></div><div class="track"><div class="v"></div></div></div>
-      <div class="gbar" style="--w:41%"><div class="t"><span>Checked online reviews</span><span>13 / 32</span></div><div class="track"><div class="v"></div></div></div>
-      <div class="gbar" style="--w:31%"><div class="t"><span>Went on word of mouth</span><span>10 / 32</span></div><div class="track"><div class="v"></div></div></div>
-      <p class="gsrc">Interviews with 32 university students. Dutkowska-Zuk et al., "Understanding How and Why University Students Use VPNs," 2020.</p>
-    </div>
-    <div class="gbig"><b><span data-count="87">87</span>%</b>of VPN users named feeling safe as a reason they use one. A clear log policy was among the top trust signals.<p class="gsrc">1,252 VPN users. Ramesh et al., USENIX Security 2023.</p></div>
-  </div>
+<section class="gfeat rev" id="g-f2"><div class="gw">
+  <div class="gart reveal"><svg viewBox="0 0 500 400">
+    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#E9F7F1"/>
+    <circle cx="250" cy="200" r="130" fill="#fff" stroke="#1F2A5C" stroke-width="4"/>
+    <path d="M120 200h260M250 70c-60 70-60 190 0 260M250 70c60 70 60 190 0 260M140 140h220M140 260h220" fill="none" stroke="#C9D3EC" stroke-width="3"/>
+    <path d="M190 150q60-70 130-10M190 150q-20 90 90 110" fill="none" stroke="#3D6BF2" stroke-width="4" stroke-dasharray="8 7"/>
+    <g fill="#FF8A3D" stroke="#1F2A5C" stroke-width="3"><path d="M190 150c-14 0-22 10-22 21 0 14 22 33 22 33s22-19 22-33c0-11-8-21-22-21z"/><path d="M320 130c-12 0-19 9-19 18 0 12 19 28 19 28s19-16 19-28c0-9-7-18-19-18z"/><path d="M280 250c-12 0-19 9-19 18 0 12 19 28 19 28s19-16 19-28c0-9-7-18-19-18z"/></g>
+    <circle cx="190" cy="170" r="6" fill="#fff"/><circle cx="320" cy="147" r="5" fill="#fff"/><circle cx="280" cy="267" r="5" fill="#fff"/>
+    <rect x="356" y="64" width="112" height="40" rx="10" fill="#1F2A5C"/><text x="412" y="90" text-anchor="middle" font-family="Red Hat Mono" font-size="16" fill="#fff">30+ cities</text>
+    <circle cx="80" cy="300" r="12" fill="#2FBF8F"/>
+  </svg></div>
+  <div class="reveal"><span class="k">Everywhere</span><h2>Wherever class takes you</h2><p>Servers across Asia, Europe and the Americas, picked for low latency to campuses. Library, café, dorm or airport, it's the same one tap.</p></div>
 </div></section>
 
-<section class="gsec" style="background:var(--surf)"><div class="gw">
-  <div class="gk">04 · The network</div><h2 class="gh">Servers close to campus.</h2>
-  <div class="gmap">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="garc" d="M78 42 Q82 30 86 38"/><path class="garc" d="M78 42 Q80 48 77 54"/><path class="garc" d="M78 42 Q78 58 73 66"/><path class="garc" d="M78 42 Q64 16 50 28"/><path class="garc" d="M78 42 Q46 6 14 38"/></svg>
-    <div class="gnode home l" style="left:78%;top:42%"><i></i><span>You · campus</span></div>
-    <div class="gnode" style="left:86%;top:38%"><i></i><span>Tokyo 23 ms</span></div>
-    <div class="gnode" style="left:77%;top:54%"><i></i><span>Hong Kong 31 ms</span></div>
-    <div class="gnode" style="left:73%;top:66%"><i></i><span>Singapore 58 ms</span></div>
-    <div class="gnode" style="left:50%;top:28%"><i></i><span>Frankfurt 212 ms</span></div>
-    <div class="gnode" style="left:14%;top:38%"><i></i><span>Los Angeles 148 ms</span></div>
-  </div>
+<section class="gfeat" id="g-f3"><div class="gw">
+  <div class="gart reveal"><svg viewBox="0 0 500 400">
+    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#EEF2FF"/><path d="M60 360h380" stroke="#1F2A5C" stroke-width="3"/>
+    <path d="M250 60l110 40v90c0 80-50 130-110 155-60-25-110-75-110-155v-90z" fill="#fff" stroke="#1F2A5C" stroke-width="4"/>
+    <path d="M250 88l84 30v72c0 62-38 102-84 122z" fill="#3D6BF2"/>
+    <path d="M200 200l34 34 66-70" fill="none" stroke="#FF8A3D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(380 250)"><circle r="34" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><circle r="12" fill="none" stroke="#2FBF8F" stroke-width="6"/><path d="M0-46v14M0 32v14M-46 0h14M32 0h14" stroke="#1F2A5C" stroke-width="7"/></g>
+    <rect x="80" y="230" width="70" height="56" rx="8" fill="#FF8A3D" stroke="#1F2A5C" stroke-width="3"/><path d="M96 230v-16a19 19 0 0 1 38 0v16" fill="none" stroke="#1F2A5C" stroke-width="4"/>
+  </svg></div>
+  <div class="reveal"><span class="k">Security</span><h2>Locked down, and you can check</h2><p>WireGuard encryption, a kill switch and a leak test on every connect. We never store the sites you visit, your real IP or your DNS requests.</p>
+    <div class="gcert"><span>WireGuard</span><span>Kill switch</span><span>No-logs policy</span></div></div>
 </div></section>
 
-<section class="gsec"><div class="gw">
-  <div class="gk">05 · Privacy</div><h2 class="gh">A log policy that fits on one screen.</h2>
-  <div class="glogs">
-    <div class="glist"><h3>We never store</h3><ul>
-      <li><span class="gic ok"><svg viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3"/></svg></span>Sites you visit</li>
-      <li><span class="gic ok"><svg viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3"/></svg></span>Your real IP address</li>
-      <li><span class="gic ok"><svg viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3"/></svg></span>DNS requests</li>
-      <li><span class="gic ok"><svg viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3"/></svg></span>Connection timestamps</li></ul></div>
-    <div class="glist"><h3>We do keep</h3><ul>
-      <li><span class="gic no"><svg viewBox="0 0 14 14"><path d="M3 7h8"/></svg></span>Your email, for billing</li>
-      <li><span class="gic no"><svg viewBox="0 0 14 14"><path d="M3 7h8"/></svg></span>Total bandwidth, deleted after 30 days</li>
-      <li><span class="gic no"><svg viewBox="0 0 14 14"><path d="M3 7h8"/></svg></span>Number of devices on your pass</li></ul></div>
-  </div>
+<section class="gfeat rev" id="g-f4"><div class="gw">
+  <div class="gart reveal"><svg viewBox="0 0 500 400">
+    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#FFF1E6"/>
+    <g transform="rotate(-8 170 220)"><rect x="90" y="150" width="160" height="150" rx="14" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><rect x="90" y="150" width="160" height="40" rx="14" fill="#2FBF8F"/><text x="170" y="260" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="34" fill="#1F2A5C">$4.99</text><text x="170" y="178" text-anchor="middle" font-family="Red Hat Mono" font-size="16" fill="#fff">WEEK</text></g>
+    <g transform="rotate(6 330 200)"><rect x="250" y="110" width="170" height="170" rx="14" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><rect x="250" y="110" width="170" height="44" rx="14" fill="#3D6BF2"/><text x="335" y="139" text-anchor="middle" font-family="Red Hat Mono" font-size="16" fill="#fff">MONTH</text><text x="335" y="232" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="40" fill="#1F2A5C">$14.99</text></g>
+    <circle cx="400" cy="320" r="30" fill="#FF8A3D" stroke="#1F2A5C" stroke-width="4"/><text x="400" y="330" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="28" fill="#fff">$</text>
+    <path d="M70 110l16 0M78 102l0 16" stroke="#FF8A3D" stroke-width="4"/>
+  </svg></div>
+  <div class="reveal"><span class="k">Short passes</span><h2>Pay for a day, a week or a month</h2><p>No yearly lock-in and nothing auto-renews. Buy exactly as much time as you need, and stop whenever you want.</p>
+    <div class="gplans2"><div><small>Day trial</small><b>Free</b></div><div><small>Week</small><b>$4.99</b></div><div class="top"><small>Month</small><b>$14.99</b></div><div><small>Quarter</small><b>$19.99</b></div></div></div>
 </div></section>
 
-<section class="gsec" style="background:var(--surf)"><div class="gw">
-  <div class="gk">06 · Pricing</div><h2 class="gh">Pay for exactly as long as you need.</h2>
-  <p class="glede">Bars show how much of a 90-day quarter each pass covers. Passes end when they end. Nothing auto-renews.</p>
-  <div class="gplans"><div class="gplan"><span class="nm">Day trial<small>24 hours</small></span><span class="gtr"><i style="width:1.1%"></i></span><b>Free</b></div><div class="gplan"><span class="nm">Week<small>7 days</small></span><span class="gtr"><i style="width:7.7%"></i></span><b>$4.99</b></div><div class="gplan top"><span class="nm">Month<small>30 days · most popular</small></span><span class="gtr"><i style="width:33%"></i></span><b>$14.99</b></div><div class="gplan"><span class="nm">Quarter<small>90 days · $11.66/mo</small></span><span class="gtr"><i style="width:100%"></i></span><b>$34.99</b></div></div>
+<section class="gfeat" id="g-f5"><div class="gw">
+  <div class="gart reveal"><svg viewBox="0 0 500 400">
+    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#EEF2FF"/><path d="M50 340h400" stroke="#1F2A5C" stroke-width="3"/>
+    <rect x="90" y="120" width="230" height="150" rx="10" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><path d="M70 285h270l-14 22H84z" fill="#C9D3EC" stroke="#1F2A5C" stroke-width="4"/>
+    <rect x="110" y="140" width="190" height="20" rx="4" fill="#3D6BF2"/><rect x="110" y="172" width="120" height="10" rx="5" fill="#E3E8F4"/><rect x="110" y="192" width="150" height="10" rx="5" fill="#E3E8F4"/>
+    <rect x="330" y="170" width="90" height="140" rx="12" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><rect x="342" y="186" width="66" height="16" rx="4" fill="#FF8A3D"/>
+    <rect x="392" y="230" width="56" height="100" rx="10" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><circle cx="420" cy="312" r="5" fill="#1F2A5C"/>
+    <path d="M250 100q80-60 140 60" fill="none" stroke="#3D6BF2" stroke-width="3" stroke-dasharray="7 7"/><circle cx="250" cy="100" r="8" fill="#2FBF8F"/>
+  </svg></div>
+  <div class="reveal"><span class="k">All devices</span><h2>One account, five devices</h2><p>Laptop, phone and tablet on one pass, all online at the same time. Apps for Windows, macOS, iPhone, Android and Linux.</p></div>
 </div></section>
 
-<section class="gsec" id="g-dl"><div class="gw">
-  <div class="gk">07 · Download</div><h2 class="gh">Every device you carry to class.</h2>
-  <div class="gdl">
-    <a href="#"><svg viewBox="0 0 30 30"><rect x="3" y="5" width="24" height="15" rx="1"/><path d="M10 25h10"/></svg><b>Windows</b><small>10 / 11</small></a>
-    <a href="#"><svg viewBox="0 0 30 30"><rect x="5" y="4" width="20" height="14" rx="1"/><path d="M2 23h26"/></svg><b>macOS</b><small>13+</small></a>
-    <a href="#"><svg viewBox="0 0 30 30"><rect x="9" y="2" width="12" height="26" rx="2"/><path d="M13 24h4"/></svg><b>iPhone</b><small>iOS 16+</small></a>
-    <a href="#"><svg viewBox="0 0 30 30"><rect x="9" y="2" width="12" height="26" rx="2"/><path d="M9 6h12M9 23h12"/></svg><b>Android</b><small>8.0+</small></a>
-    <a href="#"><svg viewBox="0 0 30 30"><path d="M4 6h22v18H4z"/><path d="M8 11l3 3-3 3M14 17h7"/></svg><b>Linux</b><small>.deb · .rpm</small></a>
-  </div>
-  <p class="gsrc">Builds aren't out yet. These links are placeholders.</p>
+<section class="gfeat rev" id="g-f6"><div class="gw">
+  <div class="gart reveal"><svg viewBox="0 0 500 400">
+    <ellipse cx="250" cy="210" rx="210" ry="170" fill="#E9F7F1"/>
+    <rect x="90" y="90" width="210" height="100" rx="18" fill="#fff" stroke="#1F2A5C" stroke-width="4"/><path d="M120 190l-10 34 40-34" fill="#fff" stroke="#1F2A5C" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="114" y="118" width="150" height="12" rx="6" fill="#E3E8F4"/><rect x="114" y="144" width="110" height="12" rx="6" fill="#E3E8F4"/>
+    <rect x="210" y="210" width="210" height="96" rx="18" fill="#3D6BF2" stroke="#1F2A5C" stroke-width="4"/><path d="M390 306l14 32-44-32" fill="#3D6BF2" stroke="#1F2A5C" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="234" y="236" width="150" height="12" rx="6" fill="#fff" opacity=".85"/><rect x="234" y="262" width="100" height="12" rx="6" fill="#fff" opacity=".85"/>
+    <g transform="translate(380 120)"><path d="M-34 6a34 34 0 0 1 68 0" fill="none" stroke="#1F2A5C" stroke-width="6"/><rect x="-42" y="0" width="18" height="32" rx="6" fill="#FF8A3D" stroke="#1F2A5C" stroke-width="3"/><rect x="24" y="0" width="18" height="32" rx="6" fill="#FF8A3D" stroke="#1F2A5C" stroke-width="3"/></g>
+    <circle cx="90" cy="300" r="12" fill="#FF8A3D"/>
+  </svg></div>
+  <div class="reveal"><span class="k">Support</span><h2>Real people, around the clock</h2><p>Stuck before a deadline? Message us any time, day or night, and a person who knows networks will help you get back online.</p></div>
 </div></section>
-<section class="gend"><h2 class="gh">Ready before your next lecture.</h2><a class="gbtn" href="#g-dl">Start the free trial</a></section>
-<footer class="gfoot"><div class="gw">Antler · preview build · not a live service</div></footer>
+
+<footer class="gfoot2"><div class="gw">
+  <div class="cols">
+    <div><a class="logo" href="#2" style="font:700 22px 'Familjen Grotesk';display:flex;gap:8px;align-items:center"><svg viewBox="0 0 64 64" width="26" height="26" style="color:#fff"><use href="#antler-line"/></svg>Antler</a><p style="margin-top:10px">The VPN that just connects.</p></div>
+    <div><h3>Download</h3><a href="#">iPhone</a><a href="#">Android</a><a href="#">Windows</a><a href="#">macOS</a></div>
+    <div><h3>Resources</h3><a href="#">Help center</a><a href="#">Blog</a><a href="#">Leak test</a></div>
+    <div><h3>Legal</h3><a href="#">Privacy policy</a><a href="#">Terms of service</a><a href="#">No-logs policy</a></div>
+  </div>
+  <div class="legal">Antler · preview build · not a live service. Download links are placeholders.</div>
+</div></footer>
 </div>
 <script>
 (function(){
   var root=document.documentElement,G=document.querySelector(".v-guide"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* view switch: 1 retro, 2 guide (keys only) */
   var map={"1":"c","2":"g"};
   function apply(t){root.dataset.theme=t;history.replaceState(null,"",location.pathname+location.search+"#"+(t==="c"?1:2));try{localStorage.setItem("antler-view",t)}catch(e){}}
   function set(t){if(root.dataset.theme===t)return;scrollTo(0,0);if(document.startViewTransition&&!reduce)document.startViewTransition(function(){apply(t)});else apply(t)}
   var saved=null;try{saved=localStorage.getItem("antler-view")}catch(e){}
   apply(map[location.hash.slice(1)]||(saved==="g"?"g":"c"));
   document.addEventListener("keydown",function(e){if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(map[e.key])set(map[e.key])});
-  /* counters, bars, steps */
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add("in");io.unobserve(el);
-    if(el.dataset.count!==undefined&&!reduce){var to=+el.dataset.count,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}})},{threshold:.35});
-  G.querySelectorAll("[data-count],.gbar,.gstep").forEach(function(el){io.observe(el)});
-  var steps=G.querySelector(".gsteps");
-  function prog(){if(root.dataset.theme!=="g")return;var r=steps.getBoundingClientRect();steps.style.setProperty("--p",Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height)).toFixed(3))}
-  addEventListener("scroll",prog,{passive:true});addEventListener("resize",prog);
-  /* encrypted feed */
-  var lens=[36,32,20,30,36],li=G.querySelectorAll("#gnoise li");
-  function hex(n){var h="0123456789abcdef",s="";for(var i=0;i<n;i++)s+=(i%5===4?" ":h[Math.random()*16|0]);return s}
-  function noise(){li.forEach(function(l,i){l.textContent=hex(lens[i])})}noise();
-  setInterval(function(){if(root.dataset.theme==="g"&&!reduce)noise()},140);
-  G.querySelectorAll(".gdl a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=document.getElementById("toast");t.textContent=a.querySelector("b").textContent+" build is a placeholder for now";t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)})});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.2});
+  G.querySelectorAll(".gfeat").forEach(function(s){io.observe(s)});
+  var ring=document.getElementById("gring"),t0=Date.now();setTimeout(function(){ring.style.setProperty("--a","360deg")},300);
+  setInterval(function(){if(root.dataset.theme!=="g")return;var s=Math.floor((Date.now()-t0)/1000);function p(n){return(n<10?"0":"")+n}
+    document.getElementById("gtime").textContent="Tokyo · "+p(s/3600|0)+":"+p((s/60|0)%60)+":"+p(s%60)},1000);
+  G.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=document.getElementById("toast");t.textContent="Download links are placeholders for now";t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)})});
 })();
 </script>
+
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -724,7 +686,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   $$(".tile").forEach(function(t){t.addEventListener("click",function(e){e.preventDefault();toast(t.querySelector("b").textContent+" build is a placeholder for now")})});
 
   /* ---- pass picker ---- */
-  var plans={day:{l:0,w:1.1,p:"Free",n:"24 hours, no card needed"},week:{l:0,w:7.7,p:"$4.99",n:"7 days, good for exam week"},month:{l:0,w:33,p:"$14.99",n:"30 days, then it just stops"},quarter:{l:0,w:100,p:"$34.99",n:"90 days, about $11.66 a month"}};
+  var plans={day:{l:0,w:1.1,p:"Free",n:"24 hours, no card needed"},week:{l:0,w:7.7,p:"$4.99",n:"7 days, good for exam week"},month:{l:0,w:33,p:"$14.99",n:"30 days, then it just stops"},quarter:{l:0,w:100,p:"$19.99",n:"90 days, about $6.66 a month"}};
   function plan(k){var p=plans[k];$("#cov").style.left=p.l+"%";$("#cov").style.width=p.w+"%";$("#price").textContent=p.p;$("#pnote").textContent=p.n;pop($("#price"));
     $$("#plans button").forEach(function(b){b.classList.toggle("on",b.dataset.p===k)})}
   $$("#plans button").forEach(function(b){b.addEventListener("click",function(){plan(b.dataset.p)})});plan("month");
