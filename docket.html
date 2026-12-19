@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antler — brand docket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&family=Martian+Mono:wght@400;600&family=Familjen+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=Red+Hat+Mono:wght@500;700&family=Bungee&family=Chivo:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#E4E6E3;color:#15202B;font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+.cover{display:flex;gap:28px;align-items:center;margin-bottom:28px}
+.cover h1{font:800 56px/1 "Archivo";font-stretch:125%;letter-spacing:-.01em}
+.cover p{max-width:56ch;color:#3a4650}
+.label{font:600 11px/1 "Martian Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+section.dir{border-radius:6px;padding:32px;margin-top:28px;overflow:hidden}
+.dir-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.dir-head h2{font-size:40px;line-height:1}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:28px}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw{border-radius:4px;padding:10px;height:74px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;line-height:1.2}
+.sw b{font-size:13px}
+.spec{margin-top:16px;display:grid;gap:6px}
+.screens{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.grid>*,.screens>*{min-width:0}
+.note{font-size:13px;margin-top:14px;opacity:.85}
+svg.mark{display:block}
+
+/* ===== A: Night Field ===== */
+.A{--pine:#0D1512;--bark:#16211D;--moss:#2A3A33;--bone:#E8E3D8;--velvet:#FF7A45;--lichen:#A8C69F;--mute:#93A099;background:var(--pine);color:var(--bone);font-family:"Archivo"}
+.A h2,.A .disp{font-family:"Archivo";font-weight:800;font-stretch:125%}
+.A .mono{font-family:"Martian Mono",monospace}
+.A .panel{background:var(--bark);border:1px solid var(--moss);border-radius:6px}
+.A .app{display:grid;grid-template-columns:150px 1fr;min-height:360px}
+.A .side{border-right:1px solid var(--moss);padding:16px;display:grid;gap:4px;align-content:start}
+.A .side a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:4px;font-size:14px}
+.A .side a.on{background:var(--moss);color:var(--bone)}
+.A .main{padding:20px;display:grid;gap:16px}
+.A .conn{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.A .switch{width:96px;height:48px;border-radius:6px;background:var(--velvet);position:relative;box-shadow:4px 4px 0 #8a3b1d;border:0;cursor:pointer}
+.A .switch::after{content:"";position:absolute;right:6px;top:6px;width:36px;height:36px;border-radius:4px;background:var(--pine)}
+.A .status{font-size:28px;color:var(--velvet)}
+.A table{width:100%;border-collapse:collapse;font-size:12px}.A td{white-space:nowrap}
+.A td{padding:8px 6px;border-top:1px solid var(--moss)}
+.A td.r{text-align:right}
+.A .bar{display:inline-block;height:6px;border-radius:2px;background:var(--lichen);vertical-align:middle}
+.A .ok{color:var(--lichen)}
+.A .phone{border:1px solid var(--moss);border-radius:22px;padding:18px;background:var(--bark);min-height:400px;display:grid;gap:14px;align-content:start}
+.A .bigbtn{background:var(--velvet);color:var(--pine);border:0;border-radius:6px;padding:16px;font:800 18px "Archivo";font-stretch:125%;box-shadow:4px 4px 0 #8a3b1d}
+.A .chip{border:1px solid var(--moss);border-radius:4px;padding:3px 8px;font-size:12px}
+
+/* ===== B: Field Guide ===== */
+.B{--fog:#F1F4F3;--paper:#FFFFFF;--ink:#15202B;--blue:#2F5BD3;--marker:#FFC93C;--red:#BF3A22;--meadow:#1E7A52;--line:#CBD3D6;background:var(--fog);color:var(--ink)}
+.B h2,.B .disp{font-family:"Familjen Grotesk";font-weight:700;letter-spacing:-.01em}
+.B .mono{font-family:"Red Hat Mono",monospace}
+.B .panel{background:var(--paper);border:2px solid var(--ink);border-radius:8px}
+.B .hops{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:20px;position:relative}
+.B .hop{text-align:center;padding:0 10px;position:relative}
+.B .hop .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:700 14px "Red Hat Mono";margin-bottom:6px}
+.B .hop p{font-size:13px}
+.B .route{height:0;border-top:3px dashed var(--blue);position:absolute;left:16%;right:16%;top:104px}
+.B .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.B .stat{padding:14px 16px;border-right:2px solid var(--ink)}
+.B .stat:last-child{border-right:0}
+.B .stat b{font:700 34px/1 "Red Hat Mono";display:block}
+.B .log{width:100%;border-collapse:collapse;font-size:14px}
+.B .log td{padding:8px 12px;border-top:1px solid var(--line)}
+.B .yes{color:var(--meadow);font-weight:700}.B .no{color:var(--red);font-weight:700}
+.B .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px}
+.B .tl div{border-radius:4px;padding:10px;font-size:13px;border:2px solid var(--ink)}
+.B .btn{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:12px 18px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+.B .hl{background:linear-gradient(transparent 55%,var(--marker) 55%)}
+
+/* ===== C: Dorm Disk ===== */
+.C{--silver:#C3CCD9;--win:#EEF1F5;--ink:#1A1C22;--disk:#2140A8;--bondi:#00A3AD;--tang:#FF8A1F;background:var(--silver);color:var(--ink);font-family:"Chivo"}
+.C h2,.C .disp{font-family:"Bungee";font-weight:400}
+.C .lcdf{font-family:"VT323",monospace}
+.C .win{background:var(--win);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:4px}
+.C .tb{background:var(--disk);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font:400 13px "Bungee";border-bottom:2px solid var(--ink)}
+.C .tb i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);background:var(--win);margin-left:4px}
+.C .body{padding:18px;display:grid;gap:14px}
+.C .lcd{background:#0E2B2D;color:#5FF2E8;border:2px solid var(--ink);border-radius:3px;padding:10px 14px;font:400 34px/1 "VT323";box-shadow:inset 3px 3px 0 #061617}
+.C .bev{background:var(--win);border:2px solid var(--ink);box-shadow:inset -3px -3px 0 #9AA6B8,inset 3px 3px 0 #fff;padding:10px 16px;font:400 14px "Bungee";border-radius:3px}
+.C .bev.go{background:var(--bondi);color:var(--ink)}
+.C .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.C .loc{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:14px}
+.C .sticker{background:var(--tang);border:2px solid var(--ink);border-radius:6px;padding:10px 12px;transform:rotate(-4deg);font:400 16px "Bungee";box-shadow:3px 3px 0 var(--ink);display:inline-block}
+.C .sticker.b{background:var(--bondi);transform:rotate(3deg)}
+
+@media (max-width:900px){.grid,.screens{grid-template-columns:1fr}.A .app{grid-template-columns:1fr}.A .side{display:none}.cover{flex-direction:column;align-items:start}.cover h1{font-size:40px}.B .tl{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){.A .switch,.B .btn,.C .bev{transition:translate .12s cubic-bezier(.3,1.55,.5,1),box-shadow .12s}.A .switch:active,.A .bigbtn:active{translate:3px 3px;box-shadow:1px 1px 0 #8a3b1d}.B .btn:hover{translate:-1px -1px;box-shadow:4px 4px 0 var(--ink)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="antler" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"><path d="M32 60V30"/><path d="M32 30L18 16V4"/><path d="M18 16L8 10"/><path d="M32 30L46 16V4"/><path d="M46 16L56 10"/><path d="M32 42L22 34"/><path d="M32 42L42 34"/></g><g fill="currentColor"><rect x="15" y="1" width="6" height="6"/><rect x="43" y="1" width="6" height="6"/><rect x="5" y="7" width="6" height="6"/><rect x="53" y="7" width="6" height="6"/></g></symbol>
+</svg>
+<div class="wrap">
+  <div class="cover">
+    <svg class="mark" width="88" height="88" style="color:#15202B"><use href="#antler"/></svg>
+    <div>
+      <div class="label">Brand docket · v1 · Dec 2026</div>
+      <h1>Antler</h1>
+      <p>A VPN for university students. The mark is one stem branching into many tines: a device fanning out to servers. Three directions below, each with its own palette, type and a different kind of UI. Research and citations are in README.md.</p>
+    </div>
+  </div>
+
+  <!-- ================= A ================= -->
+  <section class="dir A">
+    <div class="dir-head">
+      <div><div class="label" style="color:var(--lichen)">Direction A · dark, cool tech</div><h2>Night Field</h2></div>
+      <div class="mono" style="font-size:13px;color:var(--mute)">UI type: dense control panel</div>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="swatches">
+          <div class="sw" style="background:#0D1512;border:1px solid #2A3A33"><b>Pine</b>#0D1512 ground</div>
+          <div class="sw" style="background:#16211D;border:1px solid #2A3A33"><b>Bark</b>#16211D surface</div>
+          <div class="sw" style="background:#2A3A33"><b>Moss line</b>#2A3A33 dividers</div>
+          <div class="sw" style="background:#E8E3D8;color:#0D1512"><b>Bone</b>#E8E3D8 text</div>
+          <div class="sw" style="background:#FF7A45;color:#0D1512"><b>Velvet</b>#FF7A45 connected</div>
+          <div class="sw" style="background:#A8C69F;color:#0D1512"><b>Lichen</b>#A8C69F healthy</div>
+        </div>
+        <div class="spec">
+          <div class="disp" style="font-size:30px;line-height:1">Branch out.</div>
+          <div style="font-size:14px;color:var(--mute)">Archivo Expanded 800 / Archivo 400–600</div>
+          <div class="mono" style="font-size:13px">Martian Mono · 23 ms · 10.8.0.4</div>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px"><svg width="44" height="44" style="color:var(--velvet)"><use href="#antler"/></svg><span class="disp" style="font-size:24px">antler</span></div>
+        </div>
+      </div>
+      <div class="screens">
+        <div class="panel app">
+          <nav class="side"><svg width="28" height="28" style="color:var(--velvet);margin:0 0 12px 8px"><use href="#antler"/></svg><a class="on" href="#">Connect</a><a href="#">Locations</a><a href="#">Leak test</a><a href="#">Devices · 3</a><a href="#">Semester pass</a></nav>
+          <div class="main">
+            <div class="conn"><div><div class="label" style="color:var(--mute)">Status</div><div class="disp status">Protected</div><div class="mono" style="font-size:12px;color:var(--mute)">via Tokyo-2 · 00:41:07</div></div><button class="switch" aria-label="Disconnect"></button></div>
+            <table class="mono">
+              <tr><td>Tokyo-2</td><td><span class="bar" style="width:70px"></span></td><td class="r">23 ms</td><td class="r ok">in use</td></tr>
+              <tr><td>Hong Kong-1</td><td><span class="bar" style="width:62px"></span></td><td class="r">31 ms</td><td class="r"></td></tr>
+              <tr><td>Singapore-3</td><td><span class="bar" style="width:48px"></span></td><td class="r">58 ms</td><td class="r"></td></tr>
+              <tr><td>Frankfurt-1</td><td><span class="bar" style="width:20px;background:var(--mute)"></span></td><td class="r">212 ms</td><td class="r"></td></tr>
+            </table>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:12px" class="mono"><span class="chip ok">DNS leak · none</span><span class="chip ok">IPv6 · blocked</span><span class="chip">Kill switch · on</span></div>
+          </div>
+        </div>
+        <div class="phone">
+          <div style="display:flex;justify-content:space-between;align-items:center"><svg width="26" height="26" style="color:var(--bone)"><use href="#antler"/></svg><span class="mono" style="font-size:11px;color:var(--mute)">Fall pass · 74 days left</span></div>
+          <div class="label" style="color:var(--mute);margin-top:18px">Campus Wi-Fi detected</div>
+          <div class="disp" style="font-size:26px;line-height:1.05">Not protected yet</div>
+          <button class="bigbtn">Connect · 3 s</button>
+          <div class="mono" style="font-size:12px;color:var(--mute)">Fastest right now: Hong Kong-1 · 31 ms</div>
+          <div style="border-top:1px solid var(--moss);padding-top:12px;font-size:13px;color:var(--mute)">We keep no browsing logs. <span style="color:var(--lichen)">See exactly what we store →</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Signature moment: the switch slides and the antler tines light up one by one as the tunnel comes up. Full saturation is reserved for that one state.</p>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="dir B">
+    <div class="dir-head">
+      <div><div class="label" style="color:var(--blue)">Direction B · light infographic</div><h2>Field Guide</h2></div>
+      <div class="mono" style="font-size:13px">UI type: explainer / data story</div>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="swatches">
+          <div class="sw" style="background:#F1F4F3;border:2px solid #15202B"><b>Fog</b>#F1F4F3 ground</div>
+          <div class="sw" style="background:#15202B;color:#fff"><b>Ink</b>#15202B text</div>
+          <div class="sw" style="background:#2F5BD3;color:#fff"><b>Trail blue</b>#2F5BD3 trust</div>
+          <div class="sw" style="background:#FFC93C"><b>Marker</b>#FFC93C highlight</div>
+          <div class="sw" style="background:#BF3A22;color:#fff"><b>Route red</b>#BF3A22 warning</div>
+          <div class="sw" style="background:#1E7A52;color:#fff"><b>Meadow</b>#1E7A52 connected</div>
+        </div>
+        <div class="spec">
+          <div class="disp" style="font-size:30px;line-height:1">Every network, <span class="hl">your way through.</span></div>
+          <div style="font-size:14px">Familjen Grotesk 700 / Atkinson Hyperlegible</div>
+          <div class="mono" style="font-size:13px">Red Hat Mono · 3 s · 72 h · 0 logs</div>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px"><svg width="44" height="44" style="color:var(--blue)"><use href="#antler"/></svg><span class="disp" style="font-size:26px">Antler</span></div>
+        </div>
+      </div>
+      <div style="display:grid;gap:20px">
+        <div class="panel">
+          <div style="padding:18px 20px 0"><div class="label">How Antler works</div><div class="disp" style="font-size:24px">Three hops, nothing kept</div></div>
+          <div class="hops"><div class="route"></div>
+            <div class="hop"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#15202B" stroke-width="3"><rect x="8" y="14" width="48" height="30" rx="3"/><path d="M2 50h60"/></svg><br><span class="n">1</span><p><b>Your laptop</b> locks traffic before it leaves the dorm Wi-Fi.</p></div>
+            <div class="hop"><svg width="64" height="64" viewBox="0 0 64 64" style="color:#2F5BD3"><use href="#antler"/></svg><br><span class="n">2</span><p><b>Antler server</b> picks the fastest route. Wi-Fi owner sees only noise.</p></div>
+            <div class="hop"><svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#15202B" stroke-width="3"><circle cx="32" cy="32" r="24"/><path d="M8 32h48M32 8c-10 12-10 36 0 48M32 8c10 12 10 36 0 48"/></svg><br><span class="n">3</span><p><b>The site</b> sees Antler, not you.</p></div>
+          </div>
+          <div class="stats"><div class="stat"><b>3 s</b>to connect</div><div class="stat"><b>72 h</b>free trial</div><div class="stat"><b style="color:var(--meadow)">0</b>browsing logs</div></div>
+        </div>
+        <div class="screens" style="grid-template-columns:1fr 1fr">
+          <div class="panel"><div style="padding:14px 12px 6px" class="label">What we store</div>
+            <table class="log"><tr><td>Sites you visit</td><td class="yes">Never</td></tr><tr><td>Your real IP</td><td class="yes">Never</td></tr><tr><td>Email for billing</td><td class="no">Yes</td></tr><tr><td>Bandwidth total</td><td class="no">30 days</td></tr></table></div>
+          <div class="panel"><div style="padding:14px 14px 0" class="label">Pay by semester</div>
+            <div class="tl"><div style="background:#FFC93C">Trial<br><b class="mono">72 h</b></div><div>Exam week<br><b class="mono">¥15</b></div><div style="background:#2F5BD3;color:#fff">Semester<br><b class="mono">¥88</b></div><div>Year<br><b class="mono">¥158</b></div></div>
+            <div style="padding:0 14px 14px"><span class="btn">Start free trial</span></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Prices are placeholders for layout only. Pictograms should come from one commissioned illustrator so they read as crafted, not clip art.</p>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section class="dir C">
+    <div class="dir-head">
+      <div><div class="label" style="color:var(--disk)">Direction C · retro cool</div><h2>Dorm Disk</h2></div>
+      <div class="lcdf" style="font-size:20px">UI type: windowed desktop app + stickers</div>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="swatches">
+          <div class="sw" style="background:#C3CCD9;border:2px solid #1A1C22"><b>Lab silver</b>#C3CCD9 ground</div>
+          <div class="sw" style="background:#EEF1F5;border:2px solid #1A1C22"><b>Window</b>#EEF1F5 panels</div>
+          <div class="sw" style="background:#1A1C22;color:#EEF1F5"><b>Ink</b>#1A1C22 text</div>
+          <div class="sw" style="background:#2140A8;color:#fff"><b>Disk blue</b>#2140A8 primary</div>
+          <div class="sw" style="background:#00A3AD"><b>Bondi</b>#00A3AD connected</div>
+          <div class="sw" style="background:#FF8A1F"><b>Tangerine</b>#FF8A1F stickers</div>
+        </div>
+        <div class="spec">
+          <div class="disp" style="font-size:28px;line-height:1">Fresh every semester</div>
+          <div style="font-size:14px">Bungee / Chivo</div>
+          <div class="lcdf" style="font-size:22px">VT323 · CONNECTED 00:12:34</div>
+          <div class="row" style="margin-top:10px"><span class="sticker">ANTLER.EXE</span><span class="sticker b">SHARE CODE: DKU-7Q</span></div>
+        </div>
+      </div>
+      <div class="screens">
+        <div class="win">
+          <div class="tb"><span>ANTLER 1.0</span><span><i></i><i></i><i></i></span></div>
+          <div class="body">
+            <div class="row" style="justify-content:space-between"><div class="row"><svg width="40" height="40" style="color:var(--disk)"><use href="#antler"/></svg><span class="disp" style="font-size:22px">Antler</span></div><span class="lcdf" style="font-size:20px">SIGNAL ▮▮▮▮▯</span></div>
+            <div class="lcd">CONNECTED 00:12:34</div>
+            <div class="loc"><b>Location</b><span>Tokyo-2</span><b>Ping</b><span class="lcdf" style="font-size:20px">23 MS</span><b>Logs kept</b><span class="lcdf" style="font-size:20px">NONE</span></div>
+            <div class="row"><span class="bev go">DISCONNECT</span><span class="bev">CHANGE CITY</span><span class="bev">HELP</span></div>
+          </div>
+        </div>
+        <div class="win">
+          <div class="tb"><span>FRIENDS.TXT</span><span><i></i></span></div>
+          <div class="body" style="font-size:14px">
+            <p><b>Pass it on.</b> Each friend who joins with your code adds 7 days to your pass.</p>
+            <div class="lcd" style="font-size:28px">DKU-7Q</div>
+            <span class="bev">COPY CODE</span>
+            <p style="font-size:12px">Modern under the hood: WireGuard, kill switch, leak test. The retro is the skin, not the tech.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Best as a campaign skin (orientation week, merch, referral stickers) over the main product, since stylised nostalgia without real heritage can read as forced.</p>
+  </section>
+</div>
+</body>
+</html>
